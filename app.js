@@ -1,8 +1,8 @@
 "use strict";
-/* আঁধার গল্প — static GitHub Pages demo. All data is browser-local (localStorage). */
+/* ভয়াল (BHOYAL) — static demo (bhoyal.vercel.app). All data is browser-local (localStorage). */
 
 const CATEGORIES = ["সব", "ডিটেকটিভ হরর", "গ্রামের গল্প", "শহরের গল্প", "সত্য ঘটনা"];
-const MAIN_CHANNEL = "আঁধার গল্প";
+const MAIN_CHANNEL = "ভয়াল";
 
 const SEED_VIDEOS = [
   {id:"sat-tala-1", title:"সাত তলার ওপরে — লিফট থামল অষ্টম তলায়", series:"সাত তলার ওপরে", part:1, category:"ডিটেকটিভ হরর", duration:"৫:৪২", views:"১.২ লাখ", age:"২ দিন আগে", scene:"lift", hue:348, channel:MAIN_CHANNEL, premise:"ছয় তলার বিল্ডিংয়ে লিফট থামল এমন এক তলায়, যেই তলাটাই নেই। নাইট গার্ড রফিক দরজা খুলতেই দেখল, অন্ধকার করিডরে সারি দিয়ে দাঁড়িয়ে আছে চাবি হাতে মানুষ।", description:"সাত তলার ওপরে সিরিজের প্রথম পার্ট।\nরাত বারোটার পর লিফট নিজে নিজে উঠে যায় অষ্টম তলায়। রফিককে বের করতে হবে, এই বিল্ডিংয়ে আসলে কী লুকিয়ে আছে।"},
@@ -27,11 +27,11 @@ const SEED_VIDEOS = [
 const FEATURED_IDS = ["sat-tala-1", "pukur-1", "phonecall-1", "shesh-bus-1", "jomidar-1"];
 
 /* ---------- State ---------- */
-const STATE_KEY = "andharGolpoStateV1";
+const STATE_KEY = "bhoyalStateV1";
 const defaultState = {
   theme: "dark", profile: null, channel: null,
   likes: {}, saves: {}, subscriptions: {}, progress: {},
-  userVideos: [], messages: []
+  userVideos: [], messages: [], pollVote: null
 };
 let state = loadState();
 function loadState() {
@@ -154,7 +154,7 @@ function toBn(n) { return String(n).replace(/\d/g, d => "০১২৩৪৫৬�
 function videoCard(v) {
   const p = progressOf(v.id);
   return `<button class="video-card" data-watch="${esc(v.id)}" aria-label="${esc(v.title)}">
-    <span class="thumb">${sceneArt(v, false)}${partBadge(v)}
+    <span class="thumb">${sceneArt(v, false)}<span class="hover-play" aria-hidden="true">▶</span>${partBadge(v)}
       ${v.status === "pending" ? `<span class="pending-badge">পর্যালোচনার অপেক্ষায়</span>` : ""}
       <span class="duration">${esc(v.duration || "")}</span>
       ${p.percent > 0 ? `<span class="progress-track"><span class="progress-fill" style="display:block;width:${Math.min(100, p.percent)}%"></span></span>` : ""}
@@ -168,7 +168,7 @@ function videoCard(v) {
 }
 function shortCard(v) {
   return `<button class="video-card short-card" data-watch="${esc(v.id)}" aria-label="${esc(v.title)}">
-    <span class="thumb">${sceneArt(v, true)}<span class="duration">${esc(v.duration || "")}</span></span>
+    <span class="thumb">${sceneArt(v, true)}<span class="hover-play" aria-hidden="true">▶</span><span class="duration">${esc(v.duration || "")}</span></span>
     <span class="card-body" style="display:block">
       <span class="card-title">${esc(v.title)}</span>
       <span class="card-meta" style="display:block">${esc(v.views || "নতুন")} বার দেখা</span>
@@ -181,7 +181,7 @@ function seriesCard(s) {
   const pct = s.parts.length ? Math.round(watched / s.parts.length * 100) : 0;
   const complete = s.parts.length >= 3;
   return `<button class="series-card" data-series="${esc(s.name)}" aria-label="${esc(s.name)} সিরিজ">
-    <span class="thumb">${sceneArt(first, false)}
+    <span class="thumb">${sceneArt(first, false)}<span class="hover-play" aria-hidden="true">▶</span>
       <span class="part-badge">${toBn(s.parts.length)}টি পার্ট</span>
       <span class="duration">${esc(first.category)}</span>
     </span>
@@ -277,6 +277,7 @@ function renderHome() {
       : `${activeCategory} — ${toBn(list.length)}টি গল্প`;
     $("#resultsGrid").innerHTML = list.map(v => v.isShort ? shortCard(v) : videoCard(v)).join("");
     $("#resultsEmpty").hidden = list.length > 0;
+    setupReveal();
     return;
   }
   const all = catalog();
@@ -307,6 +308,241 @@ function renderHome() {
       <div class="shelf">${items.map(videoCard).join("")}</div>
     </section>`;
   }).join("");
+  renderNewSections();
+  setupReveal();
+}
+
+
+/* ---------- New sections: today / coming soon / top 10 / poll / tiles ---------- */
+const REDUCED_MOTION = typeof window !== "undefined" && window.matchMedia
+  ? window.matchMedia("(prefers-reduced-motion: reduce)").matches : false;
+let countdownTimer = null;
+
+function parseViews(v) {
+  const bn = { "০":0,"১":1,"২":2,"৩":3,"৪":4,"৫":5,"৬":6,"৭":7,"৮":8,"৯":9 };
+  const txt = String(v.views || "").replace(/[০-৯]/g, d => bn[d]);
+  const num = parseFloat(txt) || 0;
+  if (txt.includes("লাখ")) return num * 100000;
+  if (txt.includes("হাজার")) return num * 1000;
+  return num;
+}
+function daySeed() {
+  const now = new Date();
+  return Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 86400000);
+}
+function nextPremiere() {
+  const target = new Date();
+  target.setDate(target.getDate() + 1);
+  target.setHours(21, 0, 0, 0); /* আগামীকাল রাত ৯টা */
+  return target;
+}
+function renderToday() {
+  const regular = catalog().filter(v => !v.isShort);
+  if (!regular.length) { $("#todaySection").innerHTML = ""; return; }
+  const v = regular[daySeed() % regular.length];
+  const dateTxt = new Date().toLocaleDateString("bn-BD", { weekday: "long", day: "numeric", month: "long" });
+  $("#todaySection").innerHTML = `
+    <div class="today-banner">
+      <div class="today-art">${sceneArt(v, false)}<div class="hero-fog fog-a" aria-hidden="true"></div></div>
+      <div class="today-body">
+        <p class="eyebrow">আজকের গল্প · ${esc(dateTxt)}</p>
+        <h2>${esc(v.title)}</h2>
+        <p class="today-premise">${esc(v.premise || v.description || "")}</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" data-watch="${esc(v.id)}">▶ আজকের গল্প দেখুন</button>
+          ${v.series ? `<button class="btn btn-ghost" data-series="${esc(v.series)}">পুরো সিরিজ</button>` : ""}
+        </div>
+      </div>
+    </div>`;
+}
+function renderComingSoon() {
+  const regular = catalog().filter(v => !v.isShort);
+  const v = regular[(daySeed() + 3) % regular.length];
+  $("#comingSoon").innerHTML = `
+    <div class="panel coming-panel">
+      <p class="eyebrow">আসছে শীঘ্রই</p>
+      <h2 class="duo-title">${esc(v ? v.series || v.title : "নতুন গল্প")}</h2>
+      <p class="card-meta">পরের পর্ব আসছে আগামীকাল রাত ৯টায়। তৈরি থাকুন…</p>
+      <div class="countdown" id="countdownTimer" role="timer" aria-label="পরের গল্প আসতে বাকি সময়">
+        <span class="cd-box"><strong data-cd="h">--</strong><small>ঘণ্টা</small></span>
+        <span class="cd-box"><strong data-cd="m">--</strong><small>মিনিট</small></span>
+        <span class="cd-box"><strong data-cd="s">--</strong><small>সেকেন্ড</small></span>
+      </div>
+      ${v ? `<button class="btn btn-ghost" data-watch="${esc(v.id)}">আগের পর্ব দেখে নিন</button>` : ""}
+    </div>`;
+  startCountdown();
+}
+function startCountdown() {
+  clearInterval(countdownTimer);
+  const tick = () => {
+    const box = $("#countdownTimer");
+    if (!box) { clearInterval(countdownTimer); return; }
+    let diff = Math.max(0, nextPremiere() - new Date());
+    const h = Math.floor(diff / 3600000), m = Math.floor(diff % 3600000 / 60000), sec = Math.floor(diff % 60000 / 1000);
+    const set = (k, val) => { const el = box.querySelector(`[data-cd="${k}"]`); if (el) el.textContent = toBn(String(val).padStart(2, "0")); };
+    set("h", h); set("m", m); set("s", sec);
+  };
+  tick();
+  countdownTimer = setInterval(tick, 1000);
+}
+const POLL_OPTIONS = [
+  { id: "sat-tala-4", label: "সাত তলার ওপরে — পার্ট ৪", base: 128 },
+  { id: "pukur-3", label: "পুকুরপাড়ের ডাক — পার্ট ৩", base: 96 },
+  { id: "new-true", label: "নতুন সত্য ঘটনা", base: 74 }
+];
+function renderPoll() {
+  const voted = state.pollVote;
+  const counts = POLL_OPTIONS.map(o => o.base + (voted === o.id ? 1 : 0));
+  const total = counts.reduce((a, b) => a + b, 0);
+  $("#pollSection").innerHTML = `
+    <div class="panel poll-panel">
+      <p class="eyebrow">কমিউনিটি পোল</p>
+      <h2 class="duo-title">পরের গল্প কোনটা চাও?</h2>
+      <div class="poll-options">
+        ${POLL_OPTIONS.map((o, i) => {
+          const pct = Math.round(counts[i] / total * 100);
+          return `<button class="poll-option ${voted === o.id ? "is-voted" : ""}" data-poll="${esc(o.id)}" ${voted ? "disabled" : ""}>
+            <span class="poll-bar" style="width:${voted ? pct : 0}%"></span>
+            <span class="poll-label">${esc(o.label)}${voted === o.id ? " ✓" : ""}</span>
+            ${voted ? `<span class="poll-pct">${toBn(pct)}%</span>` : ""}
+          </button>`;
+        }).join("")}
+      </div>
+      <p class="card-meta">${voted ? `ভোট দেওয়া হয়েছে · মোট ${toBn(total)} ভোট` : "একটিতে ক্লিক করলেই ভোট হয়ে যাবে"}</p>
+    </div>`;
+  $$("#pollSection [data-poll]").forEach(btn => btn.addEventListener("click", () => {
+    if (state.pollVote) return;
+    state.pollVote = btn.dataset.poll;
+    saveState(); renderPoll();
+    toast("ভোট দেওয়া হয়েছে! ধন্যবাদ।");
+  }));
+}
+function renderTop10() {
+  const top = catalog().filter(v => !v.isShort)
+    .slice().sort((a, b) => parseViews(b) - parseViews(a)).slice(0, 10);
+  $("#top10Shelf").innerHTML = top.map((v, i) => `
+    <div class="top10-item">
+      <span class="top10-rank" aria-hidden="true">${toBn(i + 1)}</span>
+      ${videoCard(v)}
+    </div>`).join("");
+}
+const CATEGORY_TILES = [
+  { name: "ডিটেকটিভ হরর", icon: "⌕", hue: 348, line: "রহস্য খুঁজে বের করুন" },
+  { name: "গ্রামের গল্প", icon: "☾", hue: 160, line: "পুকুরপাড় আর বাঁশঝাড়" },
+  { name: "শহরের গল্প", icon: "▦", hue: 262, line: "লিফট, বাস আর ফাঁকা রাস্তা" },
+  { name: "সত্য ঘটনা", icon: "◉", hue: 210, line: "দর্শকের পাঠানো ঘটনা" }
+];
+function renderCategoryTiles() {
+  $("#categoryTiles").innerHTML = CATEGORY_TILES.map(t => {
+    const count = catalog().filter(v => v.category === t.name).length;
+    return `<button class="category-tile" data-chip-link="${esc(t.name)}"
+      style="--tile-hue:${t.hue}" aria-label="${esc(t.name)} গল্প দেখুন">
+      <span class="tile-icon" aria-hidden="true">${t.icon}</span>
+      <span class="tile-name">${esc(t.name)}</span>
+      <span class="tile-line">${esc(t.line)} · ${toBn(count)}টি গল্প</span>
+    </button>`;
+  }).join("");
+}
+function renderNewSections() {
+  renderToday();
+  renderComingSoon();
+  renderPoll();
+  renderCategoryTiles();
+  renderTop10();
+}
+
+/* ---------- Atmosphere: reveal, typing, particles, lightning, torch, intro ---------- */
+let revealObserver = null;
+function setupReveal() {
+  const els = $$(".shelf-wrap, .today-banner, .category-tile, .panel");
+  if (REDUCED_MOTION || typeof IntersectionObserver === "undefined") {
+    els.forEach(el => el.classList.add("is-revealed"));
+    return;
+  }
+  if (!revealObserver) {
+    revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) { en.target.classList.add("is-revealed"); revealObserver.unobserve(en.target); }
+      });
+    }, { threshold: 0.08 });
+  }
+  els.forEach(el => { if (!el.classList.contains("is-revealed")) { el.classList.add("reveal"); revealObserver.observe(el); } });
+}
+const TAGLINES = [
+  "প্রতি রাতে নতুন ভয়…",
+  "যে গল্প শুনলে ঘুম আসে না।",
+  "রহস্যের শেষটা জানতে হলে দেখতেই হবে।",
+  "আলো নিভিয়ে, হেডফোন লাগিয়ে দেখুন।"
+];
+function setupTyping() {
+  const el = $("#typingText");
+  if (!el) return;
+  if (REDUCED_MOTION) { el.textContent = TAGLINES[0]; return; }
+  let line = 0, pos = 0, deleting = false;
+  const step = () => {
+    const text = TAGLINES[line];
+    pos += deleting ? -1 : 1;
+    el.textContent = text.slice(0, pos);
+    let wait = deleting ? 32 : 68;
+    if (!deleting && pos === text.length) { deleting = true; wait = 2100; }
+    else if (deleting && pos === 0) { deleting = false; line = (line + 1) % TAGLINES.length; wait = 420; }
+    setTimeout(step, wait);
+  };
+  step();
+}
+function setupParticles() {
+  const box = $("#heroParticles");
+  if (!box || REDUCED_MOTION) return;
+  let html = "";
+  for (let i = 0; i < 22; i++) {
+    const left = Math.round(Math.random() * 100);
+    const size = (2 + Math.random() * 3).toFixed(1);
+    const dur = (7 + Math.random() * 9).toFixed(1);
+    const delay = (-Math.random() * 12).toFixed(1);
+    html += `<span class="particle" style="left:${left}%;width:${size}px;height:${size}px;animation-duration:${dur}s;animation-delay:${delay}s"></span>`;
+  }
+  box.innerHTML = html;
+}
+function setupLightning() {
+  const el = $("#lightning");
+  if (!el || REDUCED_MOTION) return;
+  const flash = () => {
+    el.classList.remove("flash");
+    void el.offsetWidth;
+    el.classList.add("flash");
+    setTimeout(flash, 9000 + Math.random() * 14000);
+  };
+  setTimeout(flash, 6000 + Math.random() * 6000);
+}
+function setupTorch() {
+  const el = $("#torch");
+  if (!el || REDUCED_MOTION) return;
+  if (!window.matchMedia || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  let raf = null;
+  document.addEventListener("mousemove", (e) => {
+    if (raf) return;
+    raf = requestAnimationFrame(() => {
+      el.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+      el.classList.add("is-on");
+      raf = null;
+    });
+  }, { passive: true });
+  document.addEventListener("mouseleave", () => el.classList.remove("is-on"));
+}
+function setupIntro() {
+  const el = $("#intro");
+  if (!el) return;
+  const hide = () => { el.classList.add("is-done"); setTimeout(() => el.remove(), 450); };
+  if (REDUCED_MOTION) { el.remove(); return; }
+  el.addEventListener("click", hide);
+  setTimeout(hide, 950);
+}
+function setupAtmosphere() {
+  setupIntro();
+  setupTyping();
+  setupParticles();
+  setupLightning();
+  setupTorch();
 }
 
 /* ---------- Navigation ---------- */
@@ -475,7 +711,7 @@ function openWatch(id) {
     openWatch(v.id);
   });
   $("#shareBtn").addEventListener("click", async () => {
-    const shareData = { title: v.title, text: `${v.title} — আঁধার গল্পে দেখুন`, url: location.href };
+    const shareData = { title: v.title, text: `${v.title} — ভয়ালে দেখুন`, url: location.href };
     try {
       if (navigator.share) await navigator.share(shareData);
       else { await navigator.clipboard.writeText(location.href); toast("লিংক কপি হয়েছে"); }
@@ -819,6 +1055,7 @@ function init() {
   renderAuth();
   renderHome();
   setupHero();
+  setupAtmosphere();
   $("#year").textContent = toBn(new Date().getFullYear());
 
   $("#themeToggle").addEventListener("click", () => {
@@ -862,7 +1099,7 @@ function init() {
 
 আসল লাইভ সংস্করণে অ্যাকাউন্ট ও ডেটাবেসের জন্য Supabase ব্যবহার করা হবে, তখন এই নীতি হালনাগাদ করা হবে।</p>`));
   $("#termsBtn").addEventListener("click", () => openModal("শর্তাবলি", `
-    <p class="legal-text">আঁধার গল্পে আপলোড করা ভিডিওর দায়িত্ব আপলোডকারীর নিজের। অন্যের কপিরাইট করা ভিডিও আপলোড করা যাবে না।
+    <p class="legal-text">ভয়ালে আপলোড করা ভিডিওর দায়িত্ব আপলোডকারীর নিজের। অন্যের কপিরাইট করা ভিডিও আপলোড করা যাবে না।
 
 পর্যালোচনায় আপত্তিকর বা কপিরাইট লঙ্ঘনকারী ভিডিও প্রকাশ করা হবে না এবং মুছে ফেলা হতে পারে।</p>`));
 }

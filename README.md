@@ -1,4 +1,6 @@
-# আঁধার গল্প — Andhar Golpo
+# ভয়াল — BHOYAL
+
+লাইভ: https://bhoyal.vercel.app/
 
 বাংলা ডিটেকটিভ হরর ও অ্যানিমেশন গল্পের ভিডিও ওয়েবসাইট। ডার্ক সিনেমাটিক OTT ধাঁচের ডিজাইন, ফোন-ফার্স্ট, সম্পূর্ণ বাংলা UI।
 
@@ -7,6 +9,9 @@ A Bengali detective-horror animated story video website with a dark cinematic OT
 ## কী কী আছে / Features
 
 - অটো-বদলানো হিরো ক্যারোসেল (৫টি ফিচার্ড গল্প, ডট, তীর, সোয়াইপ)
+- নতুন লোগো: চোখের মণিতে প্লে-বাটন + অর্ধচন্দ্র (হালকা glow/পলক অ্যানিমেশনসহ)
+- অ্যানিমেশন: হিরোতে কুয়াশা ও জোনাকি-কণা, টাইপিং ট্যাগলাইন, স্ক্রল-রিভিল, কার্ড hover-এ zoom+glow+প্লে আইকন, মাঝে মাঝে বিদ্যুৎ ঝলক, ছোট intro, ডেস্কটপে torch-light কার্সর glow (prefers-reduced-motion সম্মান করে)
+- নতুন সেকশন: "আজকের গল্প" (তারিখ অনুযায়ী ঘোরে), "আসছে শীঘ্রই" countdown (আগামীকাল রাত ৯টা), "আজকের টপ ১০" র‍্যাংকিং, কমিউনিটি পোল (ভোট localStorage-এ), বড় ক্যাটাগরি টাইলস
 - ক্যাটাগরি চিপস ও ফিল্টার: ডিটেকটিভ হরর, গ্রামের গল্প, শহরের গল্প, সত্য ঘটনা
 - সিরিজ সেকশন — ক্লিক করলেই পার্ট ১–৫ ক্রমে, দেখা/না-দেখা অবস্থাসহ
 - Shorts সারি, ট্রেন্ডিং, নতুন এসেছে, "যেখানে থেমেছিলেন" (Continue Watching)
@@ -24,7 +29,7 @@ A Bengali detective-horror animated story video website with a dark cinematic OT
 কোনো বিল্ড স্টেপ নেই। ফোল্ডারটা যেকোনো স্ট্যাটিক সার্ভারে চালালেই হবে:
 
 ```bash
-cd andhar-golpo
+cd bhoyal
 python3 -m http.server 8000
 # তারপর ব্রাউজারে খুলুন: http://localhost:8000
 ```
@@ -46,7 +51,7 @@ This GitHub Pages version is a **front-end demo**. Accounts, uploads, likes/save
 1. **Vercel** — GitHub রিপোজিটরি থেকে অটো-ডিপ্লয় ও হোস্টিং
 2. **Supabase** — আসল অ্যাকাউন্ট/লগইন, ডেটাবেস (ভিডিও, কমেন্ট, সাবস্ক্রিপশন), ফাইল স্টোরেজ
 3. **নিজের ভিডিও স্টোরেজ/স্ট্রিমিং** — ভিডিও ওয়েবসাইটেই থাকবে (YouTube-এ নয়): Cloudflare R2/Stream বা Supabase Storage থেকে সরাসরি সাইটে চলবে
-4. **নিজস্ব ডোমেইন** — যেমন `andhargolpo.com`, Vercel-এ যুক্ত করে SSLসহ
+4. **নিজস্ব ডোমেইন** — যেমন `bhoyal.com` (উদাহরণ), Vercel-এ যুক্ত করে SSLসহ
 
 Planned production stack: Vercel/Netlify hosting (auto-deploy from GitHub), Supabase for real auth/database, Cloudflare R2/Stream for the site's own video storage and streaming (videos are NOT published on YouTube), and a custom domain.
 
