@@ -9,8 +9,10 @@ A Bengali detective-horror animated story video website with a dark cinematic OT
 ## কী কী আছে / Features
 
 - অটো-বদলানো হিরো ক্যারোসেল (৫টি ফিচার্ড গল্প, ডট, তীর, সোয়াইপ)
-- নতুন লোগো: চোখের মণিতে প্লে-বাটন + অর্ধচন্দ্র (হালকা glow/পলক অ্যানিমেশনসহ)
+- প্রফেশনাল লোগো: বাংলা "ভ" অক্ষর থেকে তৈরি ভূত (সোনালি স্ট্রোক, লাল চোখ-দাঁত); আরও ২টা কনসেপ্ট workspace/your_files/bhoyal-logo-options/ এ
+- হিরো ব্যাকগ্রাউন্ডে ভয়ংকর looping ভিডিও (কুয়াশাচ্ছন্ন সুড়ঙ্গে অবয়ব এগিয়ে আসে, light flicker, muted autoplay, poster fallback, reduced-motion/data-saver-এ poster)
 - অ্যানিমেশন: হিরোতে কুয়াশা ও জোনাকি-কণা, টাইপিং ট্যাগলাইন, স্ক্রল-রিভিল, কার্ড hover-এ zoom+glow+প্লে আইকন, মাঝে মাঝে বিদ্যুৎ ঝলক, ছোট intro, ডেস্কটপে torch-light কার্সর glow (prefers-reduced-motion সম্মান করে)
+- রিসার্চ করে যোগ: ভয়-মাত্রা মিটার (কার্ড/হিরো/watch), "আজ রাতে কতটা ভয় চাও?" মুড slider, "আমাকে ভয় দেখাও" shuffle, "কারণ তুমি দেখেছ…" সারি, বাংলা+Banglish সার্চ সাজেশন, সম্পাদকীয় কালেকশন, কীবোর্ড শর্টকাট (/ সার্চ, ←/→ হিরো, R shuffle)
 - নতুন সেকশন: "আজকের গল্প" (তারিখ অনুযায়ী ঘোরে), "আসছে শীঘ্রই" countdown (আগামীকাল রাত ৯টা), "আজকের টপ ১০" র‍্যাংকিং, কমিউনিটি পোল (ভোট localStorage-এ), বড় ক্যাটাগরি টাইলস
 - ক্যাটাগরি চিপস ও ফিল্টার: ডিটেকটিভ হরর, গ্রামের গল্প, শহরের গল্প, সত্য ঘটনা
 - সিরিজ সেকশন — ক্লিক করলেই পার্ট ১–৫ ক্রমে, দেখা/না-দেখা অবস্থাসহ
@@ -62,3 +64,7 @@ Planned production stack: Vercel/Netlify hosting (auto-deploy from GitHub), Supa
 | `index.html` | পেজের কাঠামো |
 | `styles.css` | ডার্ক/লাইট থিমসহ সব স্টাইল |
 | `app.js` | ডেটা, রেন্ডারিং, ক্যারোসেল, ওয়াচ/সিরিজ/স্টুডিও লজিক |
+
+## ক্রেডিট / Credits
+
+- হিরো ব্যাকগ্রাউন্ড ভিডিও: "Silhouette of Woman Walking in Darkness" — Artur Szczubelek, Pexels (https://www.pexels.com/video/silhouette-of-woman-walking-in-darkness-12291839/), Pexels License-এর অধীনে এডিট করে ব্যবহৃত।

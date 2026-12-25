@@ -564,3 +564,40 @@ html[data-theme="light"] .lightning{display:none}
   .reveal{opacity:1;transform:none}
   .intro{display:none}
 }
+
+/* ---------- Fear meter / mood / because / hover preview ---------- */
+.badge-fear{background:rgba(0,0,0,.55);color:#ffb3ba;border:1px solid rgba(229,50,62,.6);backdrop-filter:blur(4px)}
+.fear-meter{display:flex;align-items:center;gap:.28rem;margin-top:.45rem;font-size:.8rem;color:var(--muted)}
+.fear-label{font-weight:700;color:var(--accent-2)}
+.fear-dot{width:16px;height:6px;border-radius:99px;background:var(--surface-2);border:1px solid var(--border)}
+.fear-dot.is-on{background:linear-gradient(90deg,#8f1220,var(--accent-2));border-color:transparent;box-shadow:0 0 6px rgba(229,50,62,.55)}
+.fear-text{margin-left:.15rem}
+.mood-panel{display:flex;gap:1.4rem;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.mood-controls{flex:1 1 300px;max-width:520px}
+.mood-controls input[type="range"]{width:100%;accent-color:var(--accent);height:36px;cursor:pointer}
+.mood-scale{display:flex;justify-content:space-between;color:var(--muted);font-size:.82rem;margin-bottom:.7rem}
+.mood-actions{display:flex;gap:.6rem;flex-wrap:wrap}
+@media (hover:hover) and (min-width:900px){
+  .shelf .video-card{position:relative;transition:transform .25s ease,box-shadow .25s ease}
+  .shelf .video-card:hover{transform:scale(1.06) translateY(-4px);z-index:6;box-shadow:0 22px 48px rgba(0,0,0,.6),0 0 0 1px rgba(229,50,62,.45)}
+}
+
+/* ---------- New logo: ভ অক্ষর-ভূত ---------- */
+.bhoyal-logo{width:100%;height:100%;display:block;color:#e8c476;filter:drop-shadow(0 0 6px rgba(232,196,118,.35))}
+[data-theme="light"] .bhoyal-logo{color:#241016;filter:none}
+.logo-eye-dot{fill:#e5323e;animation:eyeGlow 3.2s ease-in-out infinite}
+.logo-fang{fill:#e5323e}
+@keyframes eyeGlow{0%,100%{opacity:1}50%{opacity:.45}}
+@media (prefers-reduced-motion:reduce){.logo-eye-dot{animation:none}}
+
+/* ---------- Hero scary background video ---------- */
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;
+  filter:brightness(.92) contrast(1.06) saturate(.85);background:#07040a url("assets/hero-poster.jpg") center/cover no-repeat}
+.hero-video-shade{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(5,2,4,.88) 0%,rgba(5,2,4,.55) 42%,rgba(5,2,4,.12) 72%,rgba(5,2,4,.35) 100%),
+             linear-gradient(0deg,rgba(5,2,4,.92) 0%,transparent 42%),
+             linear-gradient(180deg,rgba(5,2,4,.55) 0%,transparent 30%)}
+.hero .hero-art{opacity:.14;mix-blend-mode:screen}
+.hero .hero-shade{background:linear-gradient(0deg,rgba(5,2,4,.55),transparent 55%)}
+.hero-content{text-shadow:0 2px 18px rgba(0,0,0,.9)}
+@media (prefers-reduced-motion:reduce){.hero-video{filter:brightness(.8)}}

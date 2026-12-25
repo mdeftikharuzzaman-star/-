@@ -31,7 +31,7 @@ const STATE_KEY = "bhoyalStateV1";
 const defaultState = {
   theme: "dark", profile: null, channel: null,
   likes: {}, saves: {}, subscriptions: {}, progress: {},
-  userVideos: [], messages: [], pollVote: null
+  userVideos: [], messages: [], pollVote: null, mood: 3, lastWatchedId: null
 };
 let state = loadState();
 function loadState() {
@@ -145,6 +145,23 @@ function sceneArt(video, tall) {
   </svg>`;
 }
 
+
+/* ---------- Fear level (ভয়-মাত্রা) ---------- */
+const FEAR_LEVELS = {
+  "sat-tala-1":4,"sat-tala-2":4,"sat-tala-3":5,"shesh-bus-1":3,"shesh-bus-2":4,
+  "pukur-1":4,"pukur-2":5,"station-1":3,"station-2":4,"jomidar-1":4,"jomidar-2":5,
+  "phonecall-1":5,"phonecall-2":5,"short-1":3,"short-2":2,"short-3":4,"short-4":3
+};
+const FEAR_LABELS = ["","হালকা শিহরণ","একটু ভয়","মাঝারি ভয়","বেশ ভয়ংকর","ঘুম হারাম"];
+function fearOf(v) { return v.fear || FEAR_LEVELS[v.id] || 3; }
+function fearMeter(v) {
+  const f = fearOf(v);
+  const dots = [1,2,3,4,5].map(i =>
+    `<span class="fear-dot ${i <= f ? "is-on" : ""}"></span>`).join("");
+  return `<span class="fear-meter" title="ভয়-মাত্রা: ${FEAR_LABELS[f]} (${toBn(f)}/৫)" aria-label="ভয়-মাত্রা ${toBn(f)} বাই ৫, ${FEAR_LABELS[f]}">
+    <span class="fear-label">ভয়</span>${dots}<span class="fear-text">${FEAR_LABELS[f]}</span></span>`;
+}
+
 /* ---------- Cards ---------- */
 function partBadge(v) {
   return v.part ? `<span class="part-badge">পার্ট ${toBn(v.part)}</span>` : "";
@@ -162,6 +179,7 @@ function videoCard(v) {
     <span class="card-body" style="display:block">
       <span class="card-title">${esc(v.title)}</span>
       <span class="card-meta" style="display:block">${esc(v.views || "নতুন")} বার দেখা · ${esc(v.age || "এইমাত্র")}</span>
+      ${fearMeter(v)}
       <span class="card-channel"><span class="avatar">${esc(initialOf(v.channel))}</span>${esc(v.channel || MAIN_CHANNEL)}</span>
     </span>
   </button>`;
@@ -209,6 +227,7 @@ function renderHero() {
           <span class="badge">${esc(v.category)}</span>
           ${v.part ? `<span class="badge badge-soft">পার্ট ${toBn(v.part)}</span>` : ""}
           <span class="badge badge-soft">${esc(v.duration)}</span>
+          <span class="badge badge-fear">ভয়-মাত্রা ${toBn(fearOf(v))}/৫ · ${FEAR_LABELS[fearOf(v)]}</span>
         </div>
         <h1>${esc(v.series || v.title)}</h1>
         <p class="hero-premise">${esc(v.premise || v.description || "")}</p>
@@ -230,6 +249,28 @@ function heroAuto() {
   clearInterval(heroTimer);
   heroTimer = setInterval(() => heroGo(heroIndex + 1), 5000);
 }
+
+function setupHeroVideo() {
+  const video = $("#heroVideo");
+  if (!video) return;
+  const saveData = navigator.connection && navigator.connection.saveData;
+  if (REDUCED_MOTION || saveData) {
+    video.removeAttribute("autoplay");
+    video.pause();
+    return; /* poster দেখাবে */
+  }
+  const tryPlay = () => { const p = video.play(); if (p && p.catch) p.catch(() => {}); };
+  tryPlay();
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) video.pause(); else tryPlay();
+  });
+  if (typeof IntersectionObserver !== "undefined") {
+    new IntersectionObserver(entries => {
+      entries.forEach(en => { if (en.isIntersecting) tryPlay(); else video.pause(); });
+    }, { threshold: 0.15 }).observe(video);
+  }
+}
+
 function setupHero() {
   const hero = $("#hero");
   $("#heroPrev").addEventListener("click", () => { heroGo(heroIndex - 1); heroAuto(); });
@@ -260,7 +301,7 @@ function filteredVideos() {
   return catalog().filter(v => {
     const catOk = activeCategory === "সব" || v.category === activeCategory;
     const q = searchQuery.trim();
-    const qOk = !q || (v.title + " " + (v.series || "") + " " + v.category).includes(q);
+    const qOk = !q || (v.title + " " + (v.series || "") + " " + v.category + " " + aliasesOf(v)).toLowerCase().includes(q.toLowerCase());
     return catOk && qOk;
   });
 }
@@ -270,6 +311,8 @@ function renderHome() {
   const filtering = activeCategory !== "সব" || searchQuery.trim() !== "";
   $("#resultsSection").hidden = !filtering;
   $("#homeShelves").hidden = filtering;
+  $("#moodSection").hidden = filtering;
+  if (filtering) $("#becauseSection").hidden = true;
   if (filtering) {
     const list = filteredVideos();
     $("#resultsTitle").textContent = searchQuery.trim()
@@ -443,7 +486,127 @@ function renderCategoryTiles() {
     </button>`;
   }).join("");
 }
+
+/* ---------- Mood slider / Because you watched / Shuffle / Suggestions ---------- */
+function renderMood() {
+  const mood = state.mood || 3;
+  $("#moodSection").innerHTML = `
+    <div class="panel mood-panel">
+      <div class="mood-text">
+        <p class="eyebrow">মুড অনুযায়ী ব্রাউজ</p>
+        <h2 class="duo-title">আজ রাতে কতটা ভয় চাও?</h2>
+        <p class="card-meta" id="moodLabel">ভয়-মাত্রা ${toBn(mood)}/৫ — ${FEAR_LABELS[mood]}</p>
+      </div>
+      <div class="mood-controls">
+        <input type="range" id="moodRange" min="1" max="5" step="1" value="${mood}"
+               aria-label="ভয়ের মাত্রা বাছাই করুন">
+        <div class="mood-scale" aria-hidden="true"><span>হালকা</span><span>ঘুম হারাম</span></div>
+        <div class="mood-actions">
+          <button class="btn btn-primary" id="moodGo">এই মাত্রার গল্প দেখাও</button>
+          <button class="btn btn-ghost" id="shuffleBtn">🎲 আমাকে ভয় দেখাও</button>
+        </div>
+      </div>
+    </div>`;
+  const range = $("#moodRange");
+  range.addEventListener("input", () => {
+    state.mood = Number(range.value); saveState();
+    $("#moodLabel").textContent = `ভয়-মাত্রা ${toBn(state.mood)}/৫ — ${FEAR_LABELS[state.mood]}`;
+  });
+  $("#moodGo").addEventListener("click", () => {
+    const list = catalog().filter(v => !v.isShort && fearOf(v) >= state.mood)
+      .sort((a, b) => fearOf(b) - fearOf(a));
+    $("#resultsSection").hidden = false;
+    $("#homeShelves").hidden = true;
+    $("#moodSection").hidden = true;
+    $("#becauseSection").hidden = true;
+    $("#resultsTitle").textContent = `ভয়-মাত্রা ${toBn(state.mood)}+ — ${toBn(list.length)}টি গল্প`;
+    $("#resultsGrid").innerHTML = list.map(videoCard).join("");
+    $("#resultsEmpty").hidden = list.length > 0;
+    $("#resultsSection").scrollIntoView({ behavior: REDUCED_MOTION ? "auto" : "smooth" });
+    setupReveal();
+  });
+  $("#shuffleBtn").addEventListener("click", shuffleStory);
+}
+function shuffleStory() {
+  const pool = catalog().filter(v => !v.isShort);
+  if (!pool.length) return;
+  const v = pool[Math.floor(Math.random() * pool.length)];
+  toast(`আজকের ভয়: ${v.series || v.title}`);
+  openWatch(v.id);
+}
+function renderBecause() {
+  const last = state.lastWatchedId ? findVideo(state.lastWatchedId) : null;
+  const watchedIds = Object.keys(state.progress).filter(id => state.progress[id].watched);
+  const seed = last || (watchedIds.length ? findVideo(watchedIds[watchedIds.length - 1]) : null);
+  const section = $("#becauseSection");
+  if (!seed) { section.hidden = true; return; }
+  const recs = catalog().filter(v => !v.isShort && v.id !== seed.id &&
+    (v.category === seed.category || Math.abs(fearOf(v) - fearOf(seed)) <= 1))
+    .sort((a, b) => (b.category === seed.category) - (a.category === seed.category))
+    .slice(0, 10);
+  if (!recs.length) { section.hidden = true; return; }
+  section.hidden = false;
+  $("#becauseTitle").textContent = `কারণ তুমি দেখেছ “${seed.series || seed.title}”…`;
+  $("#becauseShelf").innerHTML = recs.map(videoCard).join("");
+}
+
+/* Banglish search aliases */
+const BANGLISH = {
+  "sat-tala":"sat tala lift building guard", "shesh-bus":"shesh bus jatri",
+  "pukur":"pukur parer dak nishi gram", "station":"bondho station whistle train",
+  "jomidar":"purono jomidarbari ayna bari", "phonecall":"raat tintar phone call sotti ghotona",
+  "short":"shorts choto bhoy"
+};
+function aliasesOf(v) {
+  const key = Object.keys(BANGLISH).find(k => (v.id || "").startsWith(k));
+  return (key ? BANGLISH[key] : "") + " bhut bhoot bhoyal horror golpo";
+}
+const COLLECTIONS = [
+  { name:"বৃষ্টির রাতের গল্প", line:"বাইরে বৃষ্টি, ভেতরে ভয়", pick:v=>v.category==="গ্রামের গল্প"||v.scene==="pond" },
+  { name:"একা দেখো না", line:"ভয়-মাত্রা ৫ — সঙ্গী নিয়ে বসুন", pick:v=>fearOf(v)>=5 },
+  { name:"শেষে টুইস্ট", line:"ডিটেকটিভ হরর, উত্তর শেষ দৃশ্যে", pick:v=>v.category==="ডিটেকটিভ হরর" },
+  { name:"সত্যি নাকি গল্প?", line:"সত্য ঘটনা অবলম্বনে", pick:v=>v.category==="সত্য ঘটনা" }
+];
+function renderCollection() {
+  const c = COLLECTIONS[Math.floor(daySeed()/7) % COLLECTIONS.length];
+  const items = catalog().filter(v=>!v.isShort && c.pick(v)).slice(0,10);
+  $("#collectionSection").innerHTML = items.length ? `
+    <div class="shelf-head"><div><p class="eyebrow">সম্পাদকের বাছাই · এই সপ্তাহে</p>
+    <h2>${esc(c.name)}</h2><p class="card-meta">${esc(c.line)}</p></div></div>
+    <div class="shelf">${items.map(videoCard).join("")}</div>` : "";
+}
+
+function renderSearchSuggestions() {
+  const names = new Set();
+  catalog().forEach(v => { names.add(v.title); if (v.series) names.add(v.series); names.add(v.category); });
+  ["bhut","bhoot","nishi","lift","station","jomidarbari","phone call","sotti ghotona"].forEach(n=>names.add(n));
+  $("#searchSuggestions").innerHTML =
+    Array.from(names).map(n => `<option value="${esc(n)}"></option>`).join("");
+}
+function setupKeyboard() {
+  document.addEventListener("keydown", (e) => {
+    const tag = (e.target.tagName || "").toLowerCase();
+    const typing = tag === "input" || tag === "textarea" || tag === "select" || e.target.isContentEditable;
+    if (typing) return;
+    if (e.key === "/") {
+      e.preventDefault();
+      const input = window.innerWidth < 760 ? $("#searchInputMobile") : $("#searchInput");
+      input.focus();
+    } else if (e.key === "ArrowRight" && $("#view-home").classList.contains("is-active")) {
+      heroGo(heroIndex + 1); heroAuto();
+    } else if (e.key === "ArrowLeft" && $("#view-home").classList.contains("is-active")) {
+      heroGo(heroIndex - 1); heroAuto();
+    } else if (e.key.toLowerCase() === "r") {
+      shuffleStory();
+    }
+  });
+}
+
 function renderNewSections() {
+  renderMood();
+  renderBecause();
+  renderSearchSuggestions();
+  renderCollection();
   renderToday();
   renderComingSoon();
   renderPoll();
@@ -618,6 +781,7 @@ function openWatch(id) {
   const v = findVideo(id);
   if (!v) return;
   currentVideoId = id;
+  state.lastWatchedId = id; saveState();
   const parts = v.series ? seriesParts(v.series) : [];
   const nextPart = parts.find(p => p.part === (v.part || 0) + 1) || null;
   const others = catalog().filter(x => x.id !== v.id && !x.isShort);
@@ -648,7 +812,7 @@ function openWatch(id) {
              </div>`}
       </div>
       <h1 class="watch-title">${esc(v.title)}${v.part ? ` <span class="badge">পার্ট ${toBn(v.part)}</span>` : ""}</h1>
-      <p class="watch-meta">${esc(v.views || "নতুন")} বার দেখা · ${esc(v.age || "এইমাত্র")} · ${esc(v.category)}${v.status === "pending" ? " · পর্যালোচনার অপেক্ষায়" : ""}</p>
+      <p class="watch-meta">${esc(v.views || "নতুন")} বার দেখা · ${esc(v.age || "এইমাত্র")} · ${esc(v.category)} · ভয়-মাত্রা ${toBn(fearOf(v))}/৫ (${FEAR_LABELS[fearOf(v)]})${v.status === "pending" ? " · পর্যালোচনার অপেক্ষায়" : ""}</p>
       <div class="action-row">
         <button class="action-btn ${liked ? "is-on" : ""}" id="likeBtn">♥ লাইক</button>
         <button class="action-btn ${saved ? "is-on" : ""}" id="saveBtn">🔖 সেভ করুন</button>
@@ -1055,7 +1219,9 @@ function init() {
   renderAuth();
   renderHome();
   setupHero();
+  setupHeroVideo();
   setupAtmosphere();
+  setupKeyboard();
   $("#year").textContent = toBn(new Date().getFullYear());
 
   $("#themeToggle").addEventListener("click", () => {
