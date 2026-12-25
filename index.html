@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>আঁধার গল্প — বাংলা হরর অ্যানিমেশন ভিডিও</title>
+<meta name="description" content="আঁধার গল্প — বাংলা ডিটেকটিভ হরর, গ্রামের গল্প, শহরের গল্প ও সত্য ঘটনা-ভিত্তিক অ্যানিমেশন ভিডিও সিরিজ।">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23120a0d'/%3E%3Cpath d='M42 12a17 17 0 1 0 10 24A19 19 0 0 1 42 12z' fill='%23e8c476'/%3E%3Cpath d='M18 48V34l9-7 9 7v14h-6v-8h-6v8z' fill='%23c81e2b'/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <button class="brand" data-nav="home" aria-label="আঁধার গল্প হোম">
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" role="img"><circle cx="32" cy="32" r="30" class="logo-bg"/><path d="M43 10a18 18 0 1 0 11 26A20 20 0 0 1 43 10z" class="logo-moon"/><path d="M15 50V35l10-8 10 8v15h-6v-9h-8v9z" class="logo-house"/><rect x="23" y="31" width="4" height="5" class="logo-window"/></svg>
+      </span>
+      <span class="brand-text">আঁধার <strong>গল্প</strong></span>
+    </button>
+
+    <nav class="main-menu" aria-label="প্রধান মেনু">
+      <button data-nav="home" class="menu-link is-active">হোম</button>
+      <button data-nav="series" class="menu-link">সিরিজ</button>
+      <button data-nav="shorts" class="menu-link">Shorts</button>
+      <button data-nav="trending" class="menu-link">ট্রেন্ডিং</button>
+    </nav>
+
+    <div class="header-actions">
+      <label class="search-box">
+        <span aria-hidden="true">⌕</span>
+        <input id="searchInput" type="search" placeholder="গল্প খুঁজুন…" aria-label="গল্প খুঁজুন">
+      </label>
+      <button id="themeToggle" class="icon-btn" aria-label="ডার্ক / লাইট মোড বদলান" title="ডার্ক / লাইট মোড">☾</button>
+      <button id="uploadBtn" class="btn btn-primary btn-upload">＋ আপলোড</button>
+      <div id="authArea" class="auth-area"></div>
+    </div>
+  </div>
+  <div class="mobile-search">
+    <label class="search-box">
+      <span aria-hidden="true">⌕</span>
+      <input id="searchInputMobile" type="search" placeholder="গল্প খুঁজুন…" aria-label="গল্প খুঁজুন">
+    </label>
+  </div>
+</header>
+
+<main id="app">
+  <!-- HOME -->
+  <section id="view-home" class="view is-active">
+    <div class="hero" id="hero" aria-roledescription="carousel" aria-label="ফিচার্ড গল্প">
+      <div class="hero-slides" id="heroSlides"></div>
+      <button class="hero-arrow hero-prev" id="heroPrev" aria-label="আগের গল্প">‹</button>
+      <button class="hero-arrow hero-next" id="heroNext" aria-label="পরের গল্প">›</button>
+      <div class="hero-dots" id="heroDots" role="tablist" aria-label="ফিচার্ড গল্প বাছাই"></div>
+    </div>
+
+    <div class="chips" id="categoryChips" aria-label="ক্যাটাগরি"></div>
+
+    <div id="resultsSection" class="shelf-wrap" hidden>
+      <div class="shelf-head"><h2 id="resultsTitle">ফলাফল</h2><button class="text-btn" id="clearFilter">সব দেখুন</button></div>
+      <div class="video-grid" id="resultsGrid"></div>
+      <p class="empty-note" id="resultsEmpty" hidden>কোনো গল্প পাওয়া যায়নি। অন্য নাম বা ক্যাটাগরি দিয়ে খুঁজে দেখুন।</p>
+    </div>
+
+    <div id="homeShelves">
+      <section class="shelf-wrap" id="continueSection" hidden>
+        <div class="shelf-head"><h2>যেখানে থেমেছিলেন</h2></div>
+        <div class="shelf" id="continueShelf"></div>
+      </section>
+
+      <section class="shelf-wrap series-section">
+        <div class="shelf-head">
+          <div><p class="eyebrow">পুরো গল্প, পার্ট অনুযায়ী</p><h2>সিরিজ</h2></div>
+          <button class="text-btn" data-nav="series">সব সিরিজ ›</button>
+        </div>
+        <div class="series-grid" id="seriesGrid"></div>
+      </section>
+
+      <section class="shelf-wrap">
+        <div class="shelf-head"><h2>নতুন এসেছে</h2></div>
+        <div class="shelf" id="newShelf"></div>
+      </section>
+
+      <section class="shelf-wrap">
+        <div class="shelf-head"><h2>Shorts</h2><button class="text-btn" data-nav="shorts">সব Shorts ›</button></div>
+        <div class="shelf shorts-shelf" id="shortsShelf"></div>
+      </section>
+
+      <section class="shelf-wrap" id="trendingSection">
+        <div class="shelf-head"><h2>ট্রেন্ডিং · সবচেয়ে বেশি দেখা</h2></div>
+        <div class="shelf" id="trendingShelf"></div>
+      </section>
+
+      <div id="categoryShelves"></div>
+    </div>
+  </section>
+
+  <!-- SERIES LIST -->
+  <section id="view-series" class="view">
+    <div class="page-wrap">
+      <p class="eyebrow">পার্ট ১ থেকে শেষ পর্যন্ত</p>
+      <h1 class="page-title">সব সিরিজ</h1>
+      <div class="series-grid" id="allSeriesGrid"></div>
+    </div>
+  </section>
+
+  <!-- SERIES DETAIL -->
+  <section id="view-series-detail" class="view"><div class="page-wrap" id="seriesDetail"></div></section>
+
+  <!-- SHORTS -->
+  <section id="view-shorts" class="view">
+    <div class="page-wrap">
+      <p class="eyebrow">খাড়া ভিডিও</p>
+      <h1 class="page-title">Shorts</h1>
+      <div class="shorts-grid" id="allShortsGrid"></div>
+    </div>
+  </section>
+
+  <!-- WATCH -->
+  <section id="view-watch" class="view"><div class="page-wrap watch-wrap" id="watchWrap"></div></section>
+
+  <!-- LIBRARY -->
+  <section id="view-library" class="view">
+    <div class="page-wrap">
+      <p class="eyebrow">আপনার সংগ্রহ</p>
+      <h1 class="page-title">লাইব্রেরি</h1>
+      <div id="libraryContent"></div>
+    </div>
+  </section>
+
+  <!-- CHANNEL -->
+  <section id="view-channel" class="view"><div class="page-wrap" id="channelWrap"></div></section>
+
+  <!-- STUDIO -->
+  <section id="view-studio" class="view">
+    <div class="page-wrap">
+      <p class="eyebrow">ক্রিয়েটর স্টুডিও</p>
+      <h1 class="page-title">আমার ভিডিও ও স্টুডিও</h1>
+      <p class="demo-note">এই ডেমো সংস্করণে অ্যাকাউন্ট, আপলোড ও বার্তা আপনার ব্রাউজারেই সেভ থাকে। আসল লাইভ সংস্করণে এগুলো সার্ভারে থাকবে।</p>
+      <div id="studioContent"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="brand footer-logo">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" class="logo-bg"/><path d="M43 10a18 18 0 1 0 11 26A20 20 0 0 1 43 10z" class="logo-moon"/><path d="M15 50V35l10-8 10 8v15h-6v-9h-8v9z" class="logo-house"/><rect x="23" y="31" width="4" height="5" class="logo-window"/></svg>
+        </span>
+        <span class="brand-text">আঁধার <strong>গল্প</strong></span>
+      </div>
+      <p>বাংলা ডিটেকটিভ হরর ও অ্যানিমেশন গল্পের নিজস্ব ঠিকানা। প্রতি সপ্তাহে নতুন পার্ট, নতুন রহস্য।</p>
+      <div class="social-row">
+        <a href="#" aria-label="Facebook (শীঘ্রই আসছে)" title="Facebook — শীঘ্রই আসছে">f</a>
+        
+        <a href="#" aria-label="Instagram (শীঘ্রই আসছে)" title="Instagram — শীঘ্রই আসছে">◎</a>
+      </div>
+    </div>
+    <nav class="footer-links" aria-label="দ্রুত লিংক">
+      <h3>দ্রুত লিংক</h3>
+      <button data-nav="home">হোম</button>
+      <button data-nav="series">সিরিজ</button>
+      <button data-nav="shorts">Shorts</button>
+      <button data-nav="trending">ট্রেন্ডিং</button>
+      <button data-nav="library">লাইব্রেরি</button>
+    </nav>
+    <nav class="footer-links" aria-label="ক্যাটাগরি">
+      <h3>ক্যাটাগরি</h3>
+      <button data-category-link="ডিটেকটিভ হরর">ডিটেকটিভ হরর</button>
+      <button data-category-link="গ্রামের গল্প">গ্রামের গল্প</button>
+      <button data-category-link="শহরের গল্প">শহরের গল্প</button>
+      <button data-category-link="সত্য ঘটনা">সত্য ঘটনা</button>
+    </nav>
+    <div class="footer-contact">
+      <h3>যোগাযোগ / অভিযোগ</h3>
+      <form id="contactForm">
+        <input name="name" required placeholder="আপনার নাম" aria-label="আপনার নাম">
+        <input name="contact" placeholder="মোবাইল / ইমেইল (ঐচ্ছিক)" aria-label="মোবাইল বা ইমেইল">
+        <select name="type" aria-label="বার্তার ধরন">
+          <option>যোগাযোগ</option>
+          <option>অভিযোগ</option>
+          <option>গল্পের আইডিয়া</option>
+        </select>
+        <textarea name="message" required rows="3" placeholder="আপনার বার্তা লিখুন…" aria-label="আপনার বার্তা"></textarea>
+        <button class="btn btn-primary" type="submit">বার্তা পাঠান</button>
+        <p class="form-success" id="contactSuccess" hidden>ধন্যবাদ! আপনার বার্তা পৌঁছেছে। আমরা শীঘ্রই দেখব।</p>
+      </form>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© <span id="year"></span> আঁধার গল্প। সর্বস্বত্ব সংরক্ষিত।</span>
+    <span class="footer-legal">
+      <button id="privacyBtn">গোপনীয়তা নীতি</button>
+      <button id="termsBtn">শর্তাবলি</button>
+    </span>
+  </div>
+</footer>
+
+<nav class="bottom-nav" aria-label="মোবাইল মেনু">
+  <button data-nav="home" class="bottom-link is-active"><span>⌂</span>হোম</button>
+  <button data-nav="shorts" class="bottom-link"><span>▣</span>Shorts</button>
+  <button data-nav="search" class="bottom-link"><span>⌕</span>সার্চ</button>
+  <button data-nav="library" class="bottom-link"><span>▤</span>লাইব্রেরি</button>
+</nav>
+
+<div class="modal-backdrop" id="modalBackdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" id="modalClose" aria-label="বন্ধ করুন">✕</button>
+    <h2 id="modalTitle"></h2>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>

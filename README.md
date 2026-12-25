@@ -1,0 +1,59 @@
+# আঁধার গল্প — Andhar Golpo
+
+বাংলা ডিটেকটিভ হরর ও অ্যানিমেশন গল্পের ভিডিও ওয়েবসাইট। ডার্ক সিনেমাটিক OTT ধাঁচের ডিজাইন, ফোন-ফার্স্ট, সম্পূর্ণ বাংলা UI।
+
+A Bengali detective-horror animated story video website with a dark cinematic OTT-style design, phone-first layout, and a fully Bengali UI.
+
+## কী কী আছে / Features
+
+- অটো-বদলানো হিরো ক্যারোসেল (৫টি ফিচার্ড গল্প, ডট, তীর, সোয়াইপ)
+- ক্যাটাগরি চিপস ও ফিল্টার: ডিটেকটিভ হরর, গ্রামের গল্প, শহরের গল্প, সত্য ঘটনা
+- সিরিজ সেকশন — ক্লিক করলেই পার্ট ১–৫ ক্রমে, দেখা/না-দেখা অবস্থাসহ
+- Shorts সারি, ট্রেন্ডিং, নতুন এসেছে, "যেখানে থেমেছিলেন" (Continue Watching)
+- ওয়াচ পেজ: লাইক, সেভ, শেয়ার, সাবস্ক্রাইব, "পরের পার্ট", Up Next
+  - নিজের স্টোরেজের ভিডিও ফাইলের (MP4/WebM) লিংক থাকলে ভিডিও সাইটেই চলে
+- অ্যাকাউন্ট ও চ্যানেল তৈরি, নিজের ভিডিও আপলোড
+  - আপলোড প্রথমে "পর্যালোচনার অপেক্ষায়" থাকে, স্টুডিও থেকে অনুমোদন দিলে প্রকাশ হয়
+  - স্টুডিও থেকে সম্পাদনা ও মোছা যায়
+- ডার্ক মোড / লাইট মোড টগল (পছন্দ সেভ থাকে)
+- ফুটারে যোগাযোগ / অভিযোগ / গল্পের আইডিয়া পাঠানোর ফর্ম (বার্তা স্টুডিওতে দেখা যায়)
+- ফোনে বটম নেভিগেশন: হোম, Shorts, সার্চ, লাইব্রেরি
+
+## লোকালি চালানো / Run locally
+
+কোনো বিল্ড স্টেপ নেই। ফোল্ডারটা যেকোনো স্ট্যাটিক সার্ভারে চালালেই হবে:
+
+```bash
+cd andhar-golpo
+python3 -m http.server 8000
+# তারপর ব্রাউজারে খুলুন: http://localhost:8000
+```
+
+অথবা `index.html` সরাসরি ব্রাউজারে খুললেও চলবে।
+
+No build step. Serve the folder with any static server (above), or open `index.html` directly.
+
+## গুরুত্বপূর্ণ নোট / Important note
+
+এই GitHub Pages সংস্করণটি **ফ্রন্ট-এন্ড ডেমো**। অ্যাকাউন্ট, আপলোড, লাইক/সেভ, দেখার অগ্রগতি ও বার্তা — সবই দর্শকের **নিজের ব্রাউজারে (localStorage)** সেভ থাকে; কোনো সার্ভার বা আসল ডেটাবেস নেই, পাসওয়ার্ডও নেওয়া হয় না। তাই এক ব্রাউজারে তৈরি করা অ্যাকাউন্ট/আপলোড অন্য ডিভাইসে দেখা যাবে না। ডেমো গল্পগুলো (১৭টি) উদাহরণ হিসেবে দেওয়া; আসল ভিডিও যোগ করতে স্টুডিও থেকে নিজের স্টোরেজের ভিডিও ফাইলের লিংকসহ আপলোড করুন। ভিডিও YouTube-এ ছাড়া হবে না, ওয়েবসাইটেই থাকবে।
+
+This GitHub Pages version is a **front-end demo**. Accounts, uploads, likes/saves, watch progress, and messages are stored only in the visitor's **browser (localStorage)** — there is no server or real database, and no passwords are collected. Data created in one browser will not appear on another device.
+
+## পরবর্তী ধাপ / Planned next steps
+
+আসল লাইভ সংস্করণের পরিকল্পনা:
+
+1. **Vercel** — GitHub রিপোজিটরি থেকে অটো-ডিপ্লয় ও হোস্টিং
+2. **Supabase** — আসল অ্যাকাউন্ট/লগইন, ডেটাবেস (ভিডিও, কমেন্ট, সাবস্ক্রিপশন), ফাইল স্টোরেজ
+3. **নিজের ভিডিও স্টোরেজ/স্ট্রিমিং** — ভিডিও ওয়েবসাইটেই থাকবে (YouTube-এ নয়): Cloudflare R2/Stream বা Supabase Storage থেকে সরাসরি সাইটে চলবে
+4. **নিজস্ব ডোমেইন** — যেমন `andhargolpo.com`, Vercel-এ যুক্ত করে SSLসহ
+
+Planned production stack: Vercel/Netlify hosting (auto-deploy from GitHub), Supabase for real auth/database, Cloudflare R2/Stream for the site's own video storage and streaming (videos are NOT published on YouTube), and a custom domain.
+
+## ফাইল / Files
+
+| ফাইল | কাজ |
+|---|---|
+| `index.html` | পেজের কাঠামো |
+| `styles.css` | ডার্ক/লাইট থিমসহ সব স্টাইল |
+| `app.js` | ডেটা, রেন্ডারিং, ক্যারোসেল, ওয়াচ/সিরিজ/স্টুডিও লজিক |

@@ -1,0 +1,870 @@
+"use strict";
+/* আঁধার গল্প — static GitHub Pages demo. All data is browser-local (localStorage). */
+
+const CATEGORIES = ["সব", "ডিটেকটিভ হরর", "গ্রামের গল্প", "শহরের গল্প", "সত্য ঘটনা"];
+const MAIN_CHANNEL = "আঁধার গল্প";
+
+const SEED_VIDEOS = [
+  {id:"sat-tala-1", title:"সাত তলার ওপরে — লিফট থামল অষ্টম তলায়", series:"সাত তলার ওপরে", part:1, category:"ডিটেকটিভ হরর", duration:"৫:৪২", views:"১.২ লাখ", age:"২ দিন আগে", scene:"lift", hue:348, channel:MAIN_CHANNEL, premise:"ছয় তলার বিল্ডিংয়ে লিফট থামল এমন এক তলায়, যেই তলাটাই নেই। নাইট গার্ড রফিক দরজা খুলতেই দেখল, অন্ধকার করিডরে সারি দিয়ে দাঁড়িয়ে আছে চাবি হাতে মানুষ।", description:"সাত তলার ওপরে সিরিজের প্রথম পার্ট।\nরাত বারোটার পর লিফট নিজে নিজে উঠে যায় অষ্টম তলায়। রফিককে বের করতে হবে, এই বিল্ডিংয়ে আসলে কী লুকিয়ে আছে।"},
+  {id:"sat-tala-2", title:"সাত তলার ওপরে — চাবিওয়ালাদের মিছিল", series:"সাত তলার ওপরে", part:2, category:"ডিটেকটিভ হরর", duration:"৫:৫৮", views:"৯৮ হাজার", age:"১ দিন আগে", scene:"lift", hue:340, channel:MAIN_CHANNEL, premise:"প্রতিটি চাবি একেকটা বন্ধ দরজার। রফিক খুঁজতে থাকে কোন দরজার পেছনে তার নিজের নাম লেখা।", description:"সাত তলার ওপরে — পার্ট ২।\nচাবিওয়ালারা কথা বলে না, শুধু ইশারা করে। একটা দরজা খুলতেই বেরিয়ে আসে ত্রিশ বছর আগের এক রাতের গন্ধ।"},
+  {id:"sat-tala-3", title:"সাত তলার ওপরে — শেষ দরজা", series:"সাত তলার ওপরে", part:3, category:"ডিটেকটিভ হরর", duration:"৬:১০", views:"৮৭ হাজার", age:"আজ", scene:"lift", hue:355, channel:MAIN_CHANNEL, premise:"শেষ দরজার ওপাশে যা আছে, তা দেখলে আর ফেরা যায় না। রফিক তবু চাবিটা ঘোরায়।", description:"সাত তলার ওপরে — শেষ পার্ট।\nসব রহস্যের উত্তর একটা ঘরে। কিন্তু উত্তরটা জানার দাম দিতে হবে রফিককেই।"},
+  {id:"shesh-bus-1", title:"শেষ বাসের যাত্রী — খালি সিটের মহিলা", series:"শেষ বাসের যাত্রী", part:1, category:"শহরের গল্প", duration:"৪:৫৫", views:"৭৬ হাজার", age:"৩ দিন আগে", scene:"bus", hue:262, channel:MAIN_CHANNEL, premise:"রাত সাড়ে বারোটার শেষ বাসে প্রতিদিন একই সিটে বসে থাকেন এক মহিলা। কন্ডাক্টর বলে, ওই সিটে কেউ বসে না পাঁচ বছর ধরে।", description:"শেষ বাসের যাত্রী — পার্ট ১।\nঢাকার রাতের রাস্তা, খালি বাস, আর এক যাত্রী যার টিকিট কাটা হয় না কখনো।"},
+  {id:"shesh-bus-2", title:"শেষ বাসের যাত্রী — স্টপেজ যেখানে কেউ নামে না", series:"শেষ বাসের যাত্রী", part:2, category:"শহরের গল্প", duration:"৫:২০", views:"৬৪ হাজার", age:"২ দিন আগে", scene:"bus", hue:250, channel:MAIN_CHANNEL, premise:"বাস থামে এমন এক স্টপেজে, যেটা রুটেই নেই। মহিলা এবার ড্রাইভারের দিকে তাকিয়ে হাসলেন।", description:"শেষ বাসের যাত্রী — পার্ট ২।\nড্রাইভার জানে এই স্টপেজের কথা। সে জানে, এখানে থামলে কী হয়।"},
+  {id:"pukur-1", title:"পুকুরপাড়ের ডাক — নাম ধরে ডাকে কে?", series:"পুকুরপাড়ের ডাক", part:1, category:"গ্রামের গল্প", duration:"৫:১৫", views:"১.৫ লাখ", age:"৫ দিন আগে", scene:"pond", hue:190, channel:MAIN_CHANNEL, premise:"সন্ধ্যার পর পুকুরপাড় থেকে মায়ের গলায় ডাক আসে। কিন্তু মা তো তখন ঘরেই ঘুমিয়ে।", description:"পুকুরপাড়ের ডাক — পার্ট ১।\nগ্রামের পুরনো পুকুর, বাঁশঝাড় আর নিশির ডাকের মতো এক কণ্ঠ।"},
+  {id:"pukur-2", title:"পুকুরপাড়ের ডাক — জলে ভাসা চুল", series:"পুকুরপাড়ের ডাক", part:2, category:"গ্রামের গল্প", duration:"৫:৪০", views:"১.১ লাখ", age:"৪ দিন আগে", scene:"pond", hue:175, channel:MAIN_CHANNEL, premise:"পুকুরের জলে ভাসে লম্বা চুল, কিন্তু মাথাটা দেখা যায় না। গ্রামের বুড়োরা বলে, এই পুকুরে নামতে নেই।", description:"পুকুরপাড়ের ডাক — পার্ট ২।\nপঞ্চাশ বছর আগের এক ডুবে যাওয়া মেয়ের গল্প ফিরে আসে।"},
+  {id:"station-1", title:"বন্ধ স্টেশনের শেষ হুইসেল", series:"বন্ধ স্টেশনের শেষ হুইসেল", part:1, category:"ডিটেকটিভ হরর", duration:"৫:০৫", views:"৫৯ হাজার", age:"৬ দিন আগে", scene:"train", hue:28, channel:MAIN_CHANNEL, premise:"বিশ বছর ধরে বন্ধ স্টেশনে রাত তিনটায় শোনা যায় ট্রেনের হুইসেল। স্টেশনমাস্টারের ছেলে ফিরে আসে সত্য জানতে।", description:"বন্ধ স্টেশনের শেষ হুইসেল — পার্ট ১।\nযে ট্রেনটা কখনো পৌঁছায়নি, তার যাত্রীরা এখনো অপেক্ষা করে।"},
+  {id:"station-2", title:"বন্ধ স্টেশনের শেষ হুইসেল — ১৩ নম্বর যাত্রী", series:"বন্ধ স্টেশনের শেষ হুইসেল", part:2, category:"ডিটেকটিভ হরর", duration:"৫:৩৩", views:"৫১ হাজার", age:"৫ দিন আগে", scene:"train", hue:18, channel:MAIN_CHANNEL, premise:"পুরনো রেজিস্টারে বারোজন যাত্রীর নাম। কিন্তু প্ল্যাটফর্মে দাঁড়িয়ে থাকে তেরোজন।", description:"বন্ধ স্টেশনের শেষ হুইসেল — পার্ট ২।\nতেরো নম্বর যাত্রীটি কে, সেটাই এই গল্পের সবচেয়ে বড় রহস্য।"},
+  {id:"jomidar-1", title:"পুরনো জমিদারবাড়ি — আয়নার ঘর", series:"পুরনো জমিদারবাড়ি", part:1, category:"গ্রামের গল্প", duration:"৫:৫০", views:"৯২ হাজার", age:"১ সপ্তাহ আগে", scene:"house", hue:96, channel:MAIN_CHANNEL, premise:"জমিদারবাড়ির আয়নার ঘরে ঢুকলে নিজের প্রতিবিম্ব এক সেকেন্ড দেরিতে নড়ে।", description:"পুরনো জমিদারবাড়ি — পার্ট ১।\nশত বছরের পুরনো বাড়ি, সিল করা ঘর, আর একটা আয়না যেটা ভাঙা যায় না।"},
+  {id:"jomidar-2", title:"পুরনো জমিদারবাড়ি — সিল করা দরজা", series:"পুরনো জমিদারবাড়ি", part:2, category:"গ্রামের গল্প", duration:"৬:০২", views:"৮০ হাজার", age:"৬ দিন আগে", scene:"house", hue:110, channel:MAIN_CHANNEL, premise:"সিল করা দরজার ওপাশ থেকে প্রতি রাতে শোনা যায় পায়ের শব্দ। আজ দরজাটা নিজে নিজে খুলে গেল।", description:"পুরনো জমিদারবাড়ি — পার্ট ২।\nবাড়ির শেষ উত্তরাধিকারী ফিরে এসেছে। বাড়িটা তাকে চিনতে পেরেছে।"},
+  {id:"phonecall-1", title:"রাত তিনটার ফোনকল — সত্য ঘটনা অবলম্বনে", series:"রাত তিনটার ফোনকল", part:1, category:"সত্য ঘটনা", duration:"৪:৪৮", views:"১.৮ লাখ", age:"১ সপ্তাহ আগে", scene:"phone", hue:210, channel:MAIN_CHANNEL, premise:"প্রতি রাত তিনটায় অচেনা নম্বর থেকে কল আসে। ধরলেই শোনা যায় নিজেরই কণ্ঠ, কাঁদছে।", description:"রাত তিনটার ফোনকল — পার্ট ১।\nদর্শকের পাঠানো সত্য ঘটনা অবলম্বনে। নাম ও জায়গা বদলে দেওয়া হয়েছে।"},
+  {id:"phonecall-2", title:"রাত তিনটার ফোনকল — কলটা রেকর্ড করা হলো", series:"রাত তিনটার ফোনকল", part:2, category:"সত্য ঘটনা", duration:"৫:১২", views:"১.৪ লাখ", age:"৬ দিন আগে", scene:"phone", hue:225, channel:MAIN_CHANNEL, premise:"এবার কলটা রেকর্ড করা হলো। রেকর্ডিং চালাতেই শোনা গেল, পেছনে আরেকজনও কথা বলছে।", description:"রাত তিনটার ফোনকল — পার্ট ২।\nঘটনাটা এরপর আরও ভয়ংকর দিকে মোড় নেয়।"},
+  {id:"short-1", title:"লিফটে একা থাকলে এই শব্দ শুনলে নামবেন না", series:"", part:0, category:"শহরের গল্প", duration:"০:৪৫", views:"৩.২ লাখ", age:"১ দিন আগে", scene:"lift", hue:348, channel:MAIN_CHANNEL, isShort:true, premise:"", description:"এক মিনিটের ভয়।"},
+  {id:"short-2", title:"পুকুরে নামার আগে গ্রামের বুড়োরা যা বলে", series:"", part:0, category:"গ্রামের গল্প", duration:"০:৫২", views:"২.৭ লাখ", age:"২ দিন আগে", scene:"pond", hue:185, channel:MAIN_CHANNEL, isShort:true, premise:"", description:"গ্রামের পুরনো সতর্কবাণী।"},
+  {id:"short-3", title:"আয়নায় তাকিয়ে তিনবার নাম ডাকলে কী হয়?", series:"", part:0, category:"ডিটেকটিভ হরর", duration:"০:৩৮", views:"৪.১ লাখ", age:"৩ দিন আগে", scene:"house", hue:285, channel:MAIN_CHANNEL, isShort:true, premise:"", description:"চেষ্টা করবেন না।"},
+  {id:"short-4", title:"রাত তিনটায় কল এলে ধরবেন?", series:"", part:0, category:"সত্য ঘটনা", duration:"০:৫৯", views:"২.৯ লাখ", age:"৪ দিন আগে", scene:"phone", hue:215, channel:MAIN_CHANNEL, isShort:true, premise:"", description:"সত্য ঘটনার ছোট্ট ঝলক।"}
+];
+
+const FEATURED_IDS = ["sat-tala-1", "pukur-1", "phonecall-1", "shesh-bus-1", "jomidar-1"];
+
+/* ---------- State ---------- */
+const STATE_KEY = "andharGolpoStateV1";
+const defaultState = {
+  theme: "dark", profile: null, channel: null,
+  likes: {}, saves: {}, subscriptions: {}, progress: {},
+  userVideos: [], messages: []
+};
+let state = loadState();
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STATE_KEY);
+    if (raw) return Object.assign({}, defaultState, JSON.parse(raw));
+  } catch (e) { /* storage unavailable */ }
+  return Object.assign({}, defaultState);
+}
+function saveState() {
+  try { localStorage.setItem(STATE_KEY, JSON.stringify(state)); } catch (e) { /* ignore */ }
+}
+
+let activeCategory = "সব";
+let searchQuery = "";
+let currentVideoId = null;
+let heroIndex = 0;
+let heroTimer = null;
+let fakePlayTimer = null;
+
+/* ---------- Helpers ---------- */
+const $ = (sel) => document.querySelector(sel);
+const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+function esc(s) {
+  return String(s == null ? "" : s)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+function toast(msg) {
+  const t = $("#toast");
+  t.textContent = msg; t.hidden = false;
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => { t.hidden = true; }, 3200);
+}
+function catalog() {
+  const published = state.userVideos.filter(v => v.status === "published");
+  return SEED_VIDEOS.concat(published);
+}
+function findVideo(id) {
+  return catalog().concat(state.userVideos).find(v => v.id === id) || null;
+}
+function seriesList() {
+  const map = new Map();
+  catalog().filter(v => v.series && !v.isShort).forEach(v => {
+    if (!map.has(v.series)) map.set(v.series, []);
+    map.get(v.series).push(v);
+  });
+  map.forEach(list => list.sort((a, b) => a.part - b.part));
+  return Array.from(map.entries()).map(([name, parts]) => ({ name, parts }));
+}
+function seriesParts(name) {
+  const found = seriesList().find(s => s.name === name);
+  return found ? found.parts : [];
+}
+function progressOf(id) { return state.progress[id] || { percent: 0, watched: false }; }
+function videoFileUrl(url) {
+  const u = String(url || "").trim();
+  return /\.(mp4|webm|mov)(\?|#|$)/i.test(u) ? u : "";
+}
+function youtubeId(url) {
+  if (!url) return null;
+  const m = String(url).match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+  return m ? m[1] : null;
+}
+function initialOf(name) { return (name || "?").trim().charAt(0) || "?"; }
+
+/* ---------- Generated poster art (CSS/SVG, no copied images) ---------- */
+function sceneArt(video, tall) {
+  const h = video.hue != null ? video.hue : 348;
+  const gid = "g" + Math.abs((video.id || "x").split("").reduce((a, c) => a + c.charCodeAt(0), 0)) + (tall ? "t" : "w");
+  const W = tall ? 360 : 640, H = tall ? 640 : 360;
+  const scenes = {
+    lift: `<rect x="${W*0.38}" y="${H*0.14}" width="${W*0.24}" height="${H*0.86}" fill="rgba(0,0,0,.55)"/>
+      <line x1="${W*0.5}" y1="${H*0.14}" x2="${W*0.5}" y2="${H}" stroke="hsl(${h},80%,65%)" stroke-width="3"/>
+      <circle cx="${W*0.5}" cy="${H*0.09}" r="${H*0.045}" fill="#ffe9a8"/>
+      <ellipse cx="${W*0.5}" cy="${H*0.62}" rx="${W*0.045}" ry="${H*0.16}" fill="rgba(0,0,0,.8)"/>
+      <circle cx="${W*0.485}" cy="${H*0.52}" r="4" fill="#fff"/><circle cx="${W*0.515}" cy="${H*0.52}" r="4" fill="#fff"/>`,
+    bus: `<rect x="${W*0.16}" y="${H*0.34}" width="${W*0.68}" height="${H*0.4}" rx="18" fill="rgba(0,0,0,.6)"/>
+      ${[0,1,2,3].map(i => `<rect x="${W*(0.21+i*0.16)}" y="${H*0.41}" width="${W*0.11}" height="${H*0.16}" rx="6" fill="hsl(${h},70%,72%)" opacity="${i===2?0.95:0.35}"/>`).join("")}
+      <circle cx="${W*0.3}" cy="${H*0.78}" r="${H*0.06}" fill="#0a0a0a"/><circle cx="${W*0.7}" cy="${H*0.78}" r="${H*0.06}" fill="#0a0a0a"/>
+      <ellipse cx="${W*0.595}" cy="${H*0.5}" rx="${W*0.028}" ry="${H*0.075}" fill="rgba(0,0,0,.85)"/>`,
+    pond: `<ellipse cx="${W*0.5}" cy="${H*0.86}" rx="${W*0.52}" ry="${H*0.24}" fill="hsl(${h},65%,30%)" opacity=".8"/>
+      <path d="M0 ${H*0.72} Q ${W*0.25} ${H*0.6} ${W*0.5} ${H*0.72} T ${W} ${H*0.72} V${H} H0 Z" fill="rgba(0,0,0,.45)"/>
+      ${[0.08,0.16,0.84,0.92].map(x => `<path d="M${W*x} ${H} Q ${W*(x+0.02)} ${H*0.4} ${W*(x-0.015)} ${H*0.18}" stroke="rgba(0,0,0,.75)" stroke-width="7" fill="none"/>`).join("")}
+      <path d="M${W*0.44} ${H*0.8} q ${W*0.06} ${H*0.1} ${W*0.12} 0" stroke="#0a0a0a" stroke-width="9" fill="none" stroke-linecap="round"/>`,
+    train: `<rect x="${W*0.08}" y="${H*0.42}" width="${W*0.84}" height="${H*0.3}" rx="14" fill="rgba(0,0,0,.62)"/>
+      ${[0,1,2,3,4].map(i => `<rect x="${W*(0.14+i*0.16)}" y="${H*0.49}" width="${W*0.1}" height="${H*0.13}" rx="5" fill="hsl(${h},85%,68%)" opacity="${i===3?0.95:0.3}"/>`).join("")}
+      <line x1="0" y1="${H*0.84}" x2="${W}" y2="${H*0.84}" stroke="rgba(255,255,255,.35)" stroke-width="4"/>
+      <line x1="0" y1="${H*0.92}" x2="${W}" y2="${H*0.92}" stroke="rgba(255,255,255,.2)" stroke-width="4"/>
+      <ellipse cx="${W*0.67}" cy="${H*0.56}" rx="${W*0.024}" ry="${H*0.06}" fill="rgba(0,0,0,.9)"/>`,
+    house: `<path d="M${W*0.28} ${H} V${H*0.42} L${W*0.5} ${H*0.2} L${W*0.72} ${H*0.42} V${H} Z" fill="rgba(0,0,0,.68)"/>
+      <rect x="${W*0.455}" y="${H*0.68}" width="${W*0.09}" height="${H*0.32}" fill="#0a0508"/>
+      <rect x="${W*0.35}" y="${H*0.5}" width="${W*0.07}" height="${H*0.11}" fill="#ffe9a8" opacity=".9"/>
+      <rect x="${W*0.58}" y="${H*0.5}" width="${W*0.07}" height="${H*0.11}" fill="#ffe9a8" opacity=".25"/>
+      <path d="M${W*0.12} ${H} Q ${W*0.14} ${H*0.45} ${W*0.08} ${H*0.3} M${W*0.88} ${H} Q ${W*0.86} ${H*0.5} ${W*0.93} ${H*0.34}" stroke="rgba(0,0,0,.8)" stroke-width="8" fill="none"/>`,
+    phone: `<rect x="${W*0.42}" y="${H*0.16}" width="${W*0.16}" height="${H*0.68}" rx="20" fill="rgba(0,0,0,.72)"/>
+      <rect x="${W*0.445}" y="${H*0.24}" width="${W*0.11}" height="${H*0.46}" rx="8" fill="hsl(${h},75%,66%)" opacity=".85"/>
+      <circle cx="${W*0.5}" cy="${H*0.4}" r="${H*0.055}" fill="rgba(0,0,0,.8)"/>
+      <path d="M${W*0.62} ${H*0.3} q ${W*0.05} ${H*0.08} 0 ${H*0.16} M${W*0.68} ${H*0.24} q ${W*0.07} ${H*0.14} 0 ${H*0.28}" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/>`
+  };
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="hsl(${h},55%,26%)"/>
+      <stop offset=".55" stop-color="hsl(${h},60%,13%)"/>
+      <stop offset="1" stop-color="#07040a"/>
+    </linearGradient></defs>
+    <rect width="${W}" height="${H}" fill="url(#${gid})"/>
+    <path d="M${W*0.86} ${H*0.06} a${H*0.11} ${H*0.11} 0 1 0 ${H*0.07} ${H*0.16} a${H*0.13} ${H*0.13} 0 0 1 -${H*0.07} -${H*0.16}z" fill="#e8c476" opacity=".92"/>
+    ${scenes[video.scene] || scenes.house}
+    <ellipse cx="${W*0.5}" cy="${H*1.02}" rx="${W*0.62}" ry="${H*0.2}" fill="rgba(255,255,255,.07)"/>
+  </svg>`;
+}
+
+/* ---------- Cards ---------- */
+function partBadge(v) {
+  return v.part ? `<span class="part-badge">পার্ট ${toBn(v.part)}</span>` : "";
+}
+function toBn(n) { return String(n).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]); }
+
+function videoCard(v) {
+  const p = progressOf(v.id);
+  return `<button class="video-card" data-watch="${esc(v.id)}" aria-label="${esc(v.title)}">
+    <span class="thumb">${sceneArt(v, false)}${partBadge(v)}
+      ${v.status === "pending" ? `<span class="pending-badge">পর্যালোচনার অপেক্ষায়</span>` : ""}
+      <span class="duration">${esc(v.duration || "")}</span>
+      ${p.percent > 0 ? `<span class="progress-track"><span class="progress-fill" style="display:block;width:${Math.min(100, p.percent)}%"></span></span>` : ""}
+    </span>
+    <span class="card-body" style="display:block">
+      <span class="card-title">${esc(v.title)}</span>
+      <span class="card-meta" style="display:block">${esc(v.views || "নতুন")} বার দেখা · ${esc(v.age || "এইমাত্র")}</span>
+      <span class="card-channel"><span class="avatar">${esc(initialOf(v.channel))}</span>${esc(v.channel || MAIN_CHANNEL)}</span>
+    </span>
+  </button>`;
+}
+function shortCard(v) {
+  return `<button class="video-card short-card" data-watch="${esc(v.id)}" aria-label="${esc(v.title)}">
+    <span class="thumb">${sceneArt(v, true)}<span class="duration">${esc(v.duration || "")}</span></span>
+    <span class="card-body" style="display:block">
+      <span class="card-title">${esc(v.title)}</span>
+      <span class="card-meta" style="display:block">${esc(v.views || "নতুন")} বার দেখা</span>
+    </span>
+  </button>`;
+}
+function seriesCard(s) {
+  const first = s.parts[0];
+  const watched = s.parts.filter(p => progressOf(p.id).watched).length;
+  const pct = s.parts.length ? Math.round(watched / s.parts.length * 100) : 0;
+  const complete = s.parts.length >= 3;
+  return `<button class="series-card" data-series="${esc(s.name)}" aria-label="${esc(s.name)} সিরিজ">
+    <span class="thumb">${sceneArt(first, false)}
+      <span class="part-badge">${toBn(s.parts.length)}টি পার্ট</span>
+      <span class="duration">${esc(first.category)}</span>
+    </span>
+    <span class="card-body" style="display:block">
+      <span class="card-title">${esc(s.name)}</span>
+      <span class="card-meta" style="display:block">${esc(first.premise || "")}</span>
+      <span style="display:flex;gap:.5rem;align-items:center;margin-top:.6rem">
+        <span class="status-pill">${complete ? "সম্পূর্ণ সিরিজ" : "চলমান সিরিজ"}</span>
+        <span class="card-meta">${toBn(watched)}/${toBn(s.parts.length)} পার্ট দেখা</span>
+      </span>
+      <span class="series-progress" style="display:block"><span style="display:block;width:${pct}%"></span></span>
+    </span>
+  </button>`;
+}
+
+/* ---------- Hero carousel ---------- */
+function renderHero() {
+  const featured = FEATURED_IDS.map(findVideo).filter(Boolean);
+  $("#heroSlides").innerHTML = featured.map((v, i) => `
+    <article class="hero-slide ${i === heroIndex ? "is-active" : ""}" aria-hidden="${i !== heroIndex}">
+      <div class="hero-art">${sceneArt(v, false)}</div>
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <div class="hero-badges">
+          <span class="badge">${esc(v.category)}</span>
+          ${v.part ? `<span class="badge badge-soft">পার্ট ${toBn(v.part)}</span>` : ""}
+          <span class="badge badge-soft">${esc(v.duration)}</span>
+        </div>
+        <h1>${esc(v.series || v.title)}</h1>
+        <p class="hero-premise">${esc(v.premise || v.description || "")}</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" data-watch="${esc(v.id)}">▶ এখনই দেখুন</button>
+          ${v.series ? `<button class="btn btn-light" data-series="${esc(v.series)}">সিরিজ দেখুন</button>` : ""}
+        </div>
+      </div>
+    </article>`).join("");
+  $("#heroDots").innerHTML = featured.map((v, i) =>
+    `<button class="hero-dot ${i === heroIndex ? "is-active" : ""}" data-hero-dot="${i}" aria-label="ফিচার্ড গল্প ${toBn(i + 1)}"></button>`).join("");
+}
+function heroGo(i) {
+  const total = FEATURED_IDS.length;
+  heroIndex = ((i % total) + total) % total;
+  renderHero();
+}
+function heroAuto() {
+  clearInterval(heroTimer);
+  heroTimer = setInterval(() => heroGo(heroIndex + 1), 5000);
+}
+function setupHero() {
+  const hero = $("#hero");
+  $("#heroPrev").addEventListener("click", () => { heroGo(heroIndex - 1); heroAuto(); });
+  $("#heroNext").addEventListener("click", () => { heroGo(heroIndex + 1); heroAuto(); });
+  $("#heroDots").addEventListener("click", (e) => {
+    const dot = e.target.closest("[data-hero-dot]");
+    if (dot) { heroGo(Number(dot.dataset.heroDot)); heroAuto(); }
+  });
+  hero.addEventListener("mouseenter", () => clearInterval(heroTimer));
+  hero.addEventListener("mouseleave", heroAuto);
+  let startX = null;
+  hero.addEventListener("touchstart", (e) => { startX = e.touches[0].clientX; clearInterval(heroTimer); }, { passive: true });
+  hero.addEventListener("touchend", (e) => {
+    if (startX == null) return;
+    const dx = e.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) > 45) heroGo(heroIndex + (dx < 0 ? 1 : -1));
+    startX = null; heroAuto();
+  }, { passive: true });
+  heroAuto();
+}
+
+/* ---------- Rendering: home ---------- */
+function renderChips() {
+  $("#categoryChips").innerHTML = CATEGORIES.map(c =>
+    `<button class="chip ${c === activeCategory ? "is-active" : ""}" data-chip="${esc(c)}">${esc(c)}</button>`).join("");
+}
+function filteredVideos() {
+  return catalog().filter(v => {
+    const catOk = activeCategory === "সব" || v.category === activeCategory;
+    const q = searchQuery.trim();
+    const qOk = !q || (v.title + " " + (v.series || "") + " " + v.category).includes(q);
+    return catOk && qOk;
+  });
+}
+function renderHome() {
+  renderHero();
+  renderChips();
+  const filtering = activeCategory !== "সব" || searchQuery.trim() !== "";
+  $("#resultsSection").hidden = !filtering;
+  $("#homeShelves").hidden = filtering;
+  if (filtering) {
+    const list = filteredVideos();
+    $("#resultsTitle").textContent = searchQuery.trim()
+      ? `“${searchQuery.trim()}” — ${toBn(list.length)}টি ফলাফল`
+      : `${activeCategory} — ${toBn(list.length)}টি গল্প`;
+    $("#resultsGrid").innerHTML = list.map(v => v.isShort ? shortCard(v) : videoCard(v)).join("");
+    $("#resultsEmpty").hidden = list.length > 0;
+    return;
+  }
+  const all = catalog();
+  const inProgress = all.filter(v => {
+    const p = progressOf(v.id);
+    return p.percent > 0 && !p.watched;
+  });
+  $("#continueSection").hidden = inProgress.length === 0;
+  $("#continueShelf").innerHTML = inProgress.map(videoCard).join("");
+
+  const series = seriesList();
+  $("#seriesGrid").innerHTML = series.slice(0, 6).map(seriesCard).join("");
+  $("#allSeriesGrid").innerHTML = series.map(seriesCard).join("");
+
+  const regular = all.filter(v => !v.isShort);
+  $("#newShelf").innerHTML = regular.slice().reverse().slice(0, 10).map(videoCard).join("");
+  const shorts = all.filter(v => v.isShort);
+  $("#shortsShelf").innerHTML = shorts.map(shortCard).join("");
+  $("#allShortsGrid").innerHTML = shorts.map(shortCard).join("");
+  $("#trendingShelf").innerHTML = regular.slice(0, 10).map(videoCard).join("");
+
+  $("#categoryShelves").innerHTML = CATEGORIES.slice(1).map(cat => {
+    const items = regular.filter(v => v.category === cat);
+    if (!items.length) return "";
+    return `<section class="shelf-wrap">
+      <div class="shelf-head"><h2>${esc(cat)}</h2>
+      <button class="text-btn" data-chip-link="${esc(cat)}">সব দেখুন ›</button></div>
+      <div class="shelf">${items.map(videoCard).join("")}</div>
+    </section>`;
+  }).join("");
+}
+
+/* ---------- Navigation ---------- */
+function showView(name) {
+  $$(".view").forEach(v => v.classList.toggle("is-active", v.id === "view-" + name));
+  $$(".menu-link").forEach(b => b.classList.toggle("is-active", b.dataset.nav === name));
+  $$(".bottom-link").forEach(b => b.classList.toggle("is-active", b.dataset.nav === name));
+  stopFakePlay();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function goNav(name) {
+  if (name === "trending") {
+    showView("home");
+    setTimeout(() => $("#trendingSection").scrollIntoView({ behavior: "smooth" }), 60);
+    return;
+  }
+  if (name === "search") {
+    showView("home");
+    const input = window.innerWidth <= 820 ? $("#searchInputMobile") : $("#searchInput");
+    setTimeout(() => input.focus(), 80);
+    return;
+  }
+  if (name === "library") renderLibrary();
+  if (name === "studio") renderStudio();
+  if (name === "home" || name === "series" || name === "shorts") renderHome();
+  showView(name);
+}
+
+/* ---------- Series detail ---------- */
+function openSeries(name) {
+  const parts = seriesParts(name);
+  if (!parts.length) return;
+  const first = parts[0];
+  const nextUnwatched = parts.find(p => !progressOf(p.id).watched) || parts[0];
+  const watchedCount = parts.filter(p => progressOf(p.id).watched).length;
+  $("#seriesDetail").innerHTML = `
+    <div class="series-hero">
+      <div class="thumb">${sceneArt(first, false)}<span class="part-badge">${toBn(parts.length)}টি পার্ট</span></div>
+      <div>
+        <p class="eyebrow">${esc(first.category)} · সিরিজ</p>
+        <h1>${esc(name)}</h1>
+        <p>${esc(first.premise || "")}</p>
+        <div class="series-facts">
+          <span class="status-pill">${parts.length >= 3 ? "সম্পূর্ণ সিরিজ" : "চলমান সিরিজ"}</span>
+          <span class="status-pill">${toBn(parts.length)}টি পার্ট</span>
+          <span class="status-pill">${toBn(watchedCount)}/${toBn(parts.length)} দেখা হয়েছে</span>
+        </div>
+        <button class="btn btn-primary" data-watch="${esc(nextUnwatched.id)}">
+          ▶ ${watchedCount ? "যেখানে থেমেছিলেন, সেখান থেকে দেখুন" : "পার্ট ১ থেকে শুরু করুন"}
+        </button>
+      </div>
+    </div>
+    <h2 style="font-size:1.4rem">সব পার্ট</h2>
+    <div class="episode-list">
+      ${parts.map(p => {
+        const pr = progressOf(p.id);
+        return `<button class="episode-row ${pr.watched ? "is-watched" : ""}" data-watch="${esc(p.id)}">
+          <span class="episode-num">${pr.watched ? "✓" : toBn(p.part)}</span>
+          <span><strong>পার্ট ${toBn(p.part)} — ${esc(p.title.split("—").slice(1).join("—").trim() || p.title)}</strong>
+          <span class="card-meta" style="display:block">${esc(p.duration)} · ${esc(p.views || "নতুন")} বার দেখা · ${esc(p.age || "")}${pr.watched ? " · দেখা হয়েছে" : ""}</span></span>
+          <span aria-hidden="true">▶</span>
+        </button>`;
+      }).join("")}
+    </div>`;
+  showView("series-detail");
+}
+
+/* ---------- Watch ---------- */
+function stopFakePlay() {
+  if (fakePlayTimer) { clearInterval(fakePlayTimer); fakePlayTimer = null; }
+}
+function openWatch(id) {
+  const v = findVideo(id);
+  if (!v) return;
+  currentVideoId = id;
+  const parts = v.series ? seriesParts(v.series) : [];
+  const nextPart = parts.find(p => p.part === (v.part || 0) + 1) || null;
+  const others = catalog().filter(x => x.id !== v.id && !x.isShort);
+  const upNext = (nextPart ? [nextPart] : []).concat(
+    others.filter(x => x.id !== (nextPart && nextPart.id) && x.category === v.category),
+    others.filter(x => x.category !== v.category)
+  ).slice(0, 6);
+  const vf = videoFileUrl(v.youtube);
+  const liked = !!state.likes[v.id];
+  const saved = !!state.saves[v.id];
+  const subscribed = !!state.subscriptions[v.channel];
+  const p = progressOf(v.id);
+
+  $("#watchWrap").innerHTML = `
+  <div class="watch-layout">
+    <div>
+      <div class="player" id="playerBox">
+        ${vf
+          ? `<video src="${esc(vf)}" controls playsinline preload="metadata" style="width:100%;height:100%;background:#000"></video>`
+          : `<div class="player-poster">${sceneArt(v, false)}</div>
+             <button class="play-overlay" id="fakePlayBtn" aria-label="ভিডিও চালান">
+               <span class="play-circle" id="playIcon">▶</span>
+             </button>
+             <div class="player-bar">
+               <span id="playStateLabel">${p.watched ? "আবার দেখুন" : "দেখা শুরু করুন"}</span>
+               <span class="progress-track"><span class="progress-fill" id="fakeProgress" style="display:block;width:${p.percent || 0}%"></span></span>
+               <span>${esc(v.duration || "")}</span>
+             </div>`}
+      </div>
+      <h1 class="watch-title">${esc(v.title)}${v.part ? ` <span class="badge">পার্ট ${toBn(v.part)}</span>` : ""}</h1>
+      <p class="watch-meta">${esc(v.views || "নতুন")} বার দেখা · ${esc(v.age || "এইমাত্র")} · ${esc(v.category)}${v.status === "pending" ? " · পর্যালোচনার অপেক্ষায়" : ""}</p>
+      <div class="action-row">
+        <button class="action-btn ${liked ? "is-on" : ""}" id="likeBtn">♥ লাইক</button>
+        <button class="action-btn ${saved ? "is-on" : ""}" id="saveBtn">🔖 সেভ করুন</button>
+        <button class="action-btn" id="shareBtn">↗ শেয়ার</button>
+        ${v.series ? `<button class="action-btn" data-series="${esc(v.series)}">☰ সিরিজের সব পার্ট</button>` : ""}
+      </div>
+      <div class="channel-row">
+        <span class="avatar">${esc(initialOf(v.channel))}</span>
+        <div><strong>${esc(v.channel || MAIN_CHANNEL)}</strong>
+          <div class="card-meta">বাংলা হরর অ্যানিমেশন গল্প</div></div>
+        <span class="spacer"></span>
+        <button class="btn ${subscribed ? "btn-ghost" : "btn-primary"}" id="subscribeBtn">
+          ${subscribed ? "সাবস্ক্রাইব করা আছে ✓" : "সাবস্ক্রাইব করুন"}
+        </button>
+      </div>
+      <div class="description">${esc(v.description || v.premise || "")}</div>
+      ${nextPart ? `<div class="next-part-cta">
+        <button class="btn btn-primary" data-watch="${esc(nextPart.id)}">পরের পার্ট দেখুন — পার্ট ${toBn(nextPart.part)} ›</button>
+      </div>` : ""}
+      ${parts.length ? `<h2 style="font-size:1.3rem;margin-top:1.6rem">${esc(v.series)} — সব পার্ট</h2>
+      <div class="episode-list">
+        ${parts.map(ep => {
+          const pr = progressOf(ep.id);
+          return `<button class="episode-row ${ep.id === v.id ? "is-current" : ""} ${pr.watched ? "is-watched" : ""}" data-watch="${esc(ep.id)}">
+            <span class="episode-num">${pr.watched ? "✓" : toBn(ep.part)}</span>
+            <span><strong>পার্ট ${toBn(ep.part)}</strong>
+            <span class="card-meta" style="display:block">${esc(ep.title)} · ${esc(ep.duration)}</span></span>
+            <span aria-hidden="true">${ep.id === v.id ? "●" : "▶"}</span>
+          </button>`;
+        }).join("")}
+      </div>` : ""}
+    </div>
+    <aside class="upnext">
+      <h2>এরপর দেখুন</h2>
+      <div class="upnext-list">
+        ${upNext.map(x => `
+          <button class="upnext-item" data-watch="${esc(x.id)}">
+            <span class="thumb">${sceneArt(x, false)}${partBadge(x)}<span class="duration">${esc(x.duration || "")}</span></span>
+            <span class="card-body">
+              <span class="card-title">${esc(x.title)}</span>
+              <span class="card-meta" style="display:block">${esc(x.channel || MAIN_CHANNEL)} · ${esc(x.views || "নতুন")} বার দেখা</span>
+            </span>
+          </button>`).join("")}
+      </div>
+    </aside>
+  </div>`;
+  showView("watch");
+
+  $("#likeBtn").addEventListener("click", () => {
+    state.likes[v.id] = !state.likes[v.id]; saveState(); openWatch(v.id);
+  });
+  $("#saveBtn").addEventListener("click", () => {
+    state.saves[v.id] = !state.saves[v.id]; saveState();
+    toast(state.saves[v.id] ? "লাইব্রেরিতে সেভ হয়েছে" : "সেভ সরিয়ে দেওয়া হয়েছে");
+    openWatch(v.id);
+  });
+  $("#subscribeBtn").addEventListener("click", () => {
+    state.subscriptions[v.channel] = !state.subscriptions[v.channel]; saveState();
+    toast(state.subscriptions[v.channel] ? `${v.channel} সাবস্ক্রাইব হয়েছে` : "সাবস্ক্রিপশন বাতিল হয়েছে");
+    openWatch(v.id);
+  });
+  $("#shareBtn").addEventListener("click", async () => {
+    const shareData = { title: v.title, text: `${v.title} — আঁধার গল্পে দেখুন`, url: location.href };
+    try {
+      if (navigator.share) await navigator.share(shareData);
+      else { await navigator.clipboard.writeText(location.href); toast("লিংক কপি হয়েছে"); }
+    } catch (e) { /* user cancelled */ }
+  });
+  const fakeBtn = $("#fakePlayBtn");
+  if (fakeBtn) {
+    fakeBtn.addEventListener("click", () => {
+      if (fakePlayTimer) {
+        stopFakePlay();
+        $("#playIcon").textContent = "▶";
+        $("#playStateLabel").textContent = "থামানো হয়েছে";
+        return;
+      }
+      $("#playIcon").textContent = "❚❚";
+      $("#playStateLabel").textContent = "চলছে… (ডেমো প্লেয়ার)";
+      let pct = progressOf(v.id).percent || 0;
+      if (pct >= 100) pct = 0;
+      fakePlayTimer = setInterval(() => {
+        pct = Math.min(100, pct + 2);
+        const bar = $("#fakeProgress");
+        if (bar) bar.style.width = pct + "%";
+        state.progress[v.id] = { percent: pct, watched: pct >= 90 };
+        saveState();
+        if (pct >= 100) {
+          stopFakePlay();
+          toast("গল্প শেষ! পরের পার্ট থাকলে নিচে পাবেন।");
+          openWatch(v.id);
+        }
+      }, 400);
+    });
+  }
+}
+
+/* ---------- Modal ---------- */
+function openModal(title, bodyHtml) {
+  $("#modalTitle").textContent = title;
+  $("#modalBody").innerHTML = bodyHtml;
+  $("#modalBackdrop").hidden = false;
+}
+function closeModal() { $("#modalBackdrop").hidden = true; }
+
+/* ---------- Auth / account (browser-local demo, no passwords) ---------- */
+function renderAuth() {
+  const area = $("#authArea");
+  if (state.profile) {
+    area.innerHTML = `<button class="profile-chip" id="profileBtn">
+      <span class="avatar">${esc(initialOf(state.channel ? state.channel.name : state.profile.name))}</span>
+      <span>${esc(state.channel ? state.channel.name : state.profile.name)}</span>
+    </button>`;
+    $("#profileBtn").addEventListener("click", openProfileMenu);
+  } else {
+    area.innerHTML = `
+      <button class="btn btn-ghost" id="loginBtn">লগইন</button>
+      <button class="btn btn-primary" id="signupBtn">অ্যাকাউন্ট তৈরি করুন</button>`;
+    $("#loginBtn").addEventListener("click", () => openAuthForm(false));
+    $("#signupBtn").addEventListener("click", () => openAuthForm(true));
+  }
+}
+function openAuthForm(isSignup) {
+  openModal(isSignup ? "অ্যাকাউন্ট তৈরি করুন" : "লগইন করুন", `
+    <form class="form-grid" id="authForm">
+      <label>আপনার নাম
+        <input name="name" required placeholder="যেমন: রাহাত হোসেন" value="${esc(state.profile ? state.profile.name : "")}">
+      </label>
+      ${isSignup ? `
+      <label>চ্যানেলের নাম
+        <input name="channel" required placeholder="যেমন: রাতের গল্পঘর" value="${esc(state.channel ? state.channel.name : "")}">
+      </label>
+      <label>চ্যানেল সম্পর্কে (ছোট করে)
+        <textarea name="bio" rows="2" placeholder="আপনার চ্যানেলে কী ধরনের গল্প থাকবে?">${esc(state.channel ? state.channel.bio || "" : "")}</textarea>
+      </label>` : ""}
+      <p class="demo-note" style="margin:0">ডেমো সংস্করণে পাসওয়ার্ড লাগে না এবং কিছুই সার্ভারে যায় না — তথ্য শুধু এই ব্রাউজারে থাকে। আসল সংস্করণে নিরাপদ লগইন থাকবে।</p>
+      <button class="btn btn-primary" type="submit">${isSignup ? "অ্যাকাউন্ট ও চ্যানেল তৈরি করুন" : "লগইন করুন"}</button>
+    </form>`);
+  $("#authForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    state.profile = { name: String(fd.get("name")).trim() };
+    if (isSignup) {
+      state.channel = {
+        name: String(fd.get("channel")).trim(),
+        bio: String(fd.get("bio") || "").trim()
+      };
+    } else if (!state.channel) {
+      state.channel = { name: state.profile.name, bio: "" };
+    }
+    saveState(); renderAuth(); closeModal();
+    toast(isSignup ? "অ্যাকাউন্ট ও চ্যানেল তৈরি হয়েছে!" : "স্বাগতম ফিরে আসায়!");
+  });
+}
+function openProfileMenu() {
+  const ch = state.channel || { name: state.profile.name, bio: "" };
+  openModal(ch.name, `
+    <div class="form-grid">
+      <button class="btn btn-ghost" id="menuChannel">আমার চ্যানেল</button>
+      <button class="btn btn-ghost" id="menuStudio">আমার ভিডিও ও স্টুডিও</button>
+      <button class="btn btn-ghost" id="menuLibrary">লাইব্রেরি</button>
+      <button class="btn btn-ghost" id="menuLogout">লগআউট</button>
+    </div>`);
+  $("#menuChannel").addEventListener("click", () => { closeModal(); openChannel(ch.name); });
+  $("#menuStudio").addEventListener("click", () => { closeModal(); goNav("studio"); });
+  $("#menuLibrary").addEventListener("click", () => { closeModal(); goNav("library"); });
+  $("#menuLogout").addEventListener("click", () => {
+    state.profile = null; saveState(); renderAuth(); closeModal();
+    toast("লগআউট হয়েছে");
+  });
+}
+
+/* ---------- Channel ---------- */
+function openChannel(name) {
+  const mine = catalog().filter(v => v.channel === name);
+  const isMine = state.channel && state.channel.name === name;
+  const bio = isMine && state.channel.bio ? state.channel.bio : "বাংলা হরর অ্যানিমেশন গল্পের চ্যানেল।";
+  $("#channelWrap").innerHTML = `
+    <div class="channel-hero">
+      <span class="avatar">${esc(initialOf(name))}</span>
+      <div style="flex:1;min-width:220px">
+        <h1 style="font-size:clamp(1.6rem,4vw,2.4rem)">${esc(name)}</h1>
+        <p class="card-meta">${esc(bio)}</p>
+        <p class="card-meta">${toBn(mine.length)}টি ভিডিও</p>
+      </div>
+      ${isMine
+        ? `<button class="btn btn-primary" data-nav="studio">স্টুডিও খুলুন</button>`
+        : `<button class="btn ${state.subscriptions[name] ? "btn-ghost" : "btn-primary"}" id="channelSubBtn">
+             ${state.subscriptions[name] ? "সাবস্ক্রাইব করা আছে ✓" : "সাবস্ক্রাইব করুন"}</button>`}
+    </div>
+    ${mine.length
+      ? `<div class="video-grid">${mine.map(v => v.isShort ? shortCard(v) : videoCard(v)).join("")}</div>`
+      : `<p class="empty-note">এই চ্যানেলে এখনো কোনো প্রকাশিত ভিডিও নেই।</p>`}`;
+  showView("channel");
+  const sub = $("#channelSubBtn");
+  if (sub) sub.addEventListener("click", () => {
+    state.subscriptions[name] = !state.subscriptions[name]; saveState(); openChannel(name);
+  });
+}
+
+/* ---------- Library ---------- */
+function renderLibrary() {
+  const saved = catalog().filter(v => state.saves[v.id]);
+  const liked = catalog().filter(v => state.likes[v.id]);
+  const inProgress = catalog().filter(v => {
+    const p = progressOf(v.id); return p.percent > 0 && !p.watched;
+  });
+  const block = (title, list) => list.length ? `
+    <section class="shelf-wrap" style="padding-left:0;padding-right:0">
+      <div class="shelf-head"><h2>${title}</h2></div>
+      <div class="video-grid">${list.map(v => v.isShort ? shortCard(v) : videoCard(v)).join("")}</div>
+    </section>` : "";
+  $("#libraryContent").innerHTML =
+    (block("যেখানে থেমেছিলেন", inProgress) + block("সেভ করা গল্প", saved) + block("লাইক করা গল্প", liked)) ||
+    `<p class="empty-note">লাইব্রেরি এখনো খালি। কোনো গল্প সেভ বা লাইক করলে এখানে পাবেন।</p>`;
+}
+
+/* ---------- Upload / Studio ---------- */
+function requireAccount(next) {
+  if (state.profile && state.channel) { next(); return; }
+  openAuthForm(true);
+  toast("আপলোডের আগে অ্যাকাউন্ট ও চ্যানেল তৈরি করুন");
+}
+function openUploadForm(editing) {
+  requireAccount(() => {
+    const v = editing || {};
+    openModal(editing ? "ভিডিও সম্পাদনা করুন" : "নতুন ভিডিও আপলোড করুন", `
+    <form class="form-grid" id="uploadForm">
+      <label>ভিডিওর শিরোনাম
+        <input name="title" required placeholder="যেমন: পুরনো বাড়ির শেষ ঘর" value="${esc(v.title || "")}">
+      </label>
+      <div class="form-2col">
+        <label>ক্যাটাগরি
+          <select name="category">${CATEGORIES.slice(1).map(c =>
+            `<option ${v.category === c ? "selected" : ""}>${esc(c)}</option>`).join("")}</select>
+        </label>
+        <label>দৈর্ঘ্য
+          <input name="duration" placeholder="যেমন: ৫:৩০" value="${esc(v.duration || "")}">
+        </label>
+      </div>
+      <div class="form-2col">
+        <label>সিরিজের নাম (থাকলে)
+          <input name="series" placeholder="যেমন: পুরনো বাড়ি" value="${esc(v.series || "")}">
+        </label>
+        <label>পার্ট নম্বর
+          <input name="part" type="number" min="0" max="99" placeholder="১" value="${v.part || ""}">
+        </label>
+      </div>
+      <label>ভিডিও ফাইলের লিংক (নিজের স্টোরেজের MP4/WebM, দিলে সাইটেই চলবে)
+        <input name="youtube" type="url" placeholder="https://…/video.mp4" value="${esc(v.youtube || "")}">
+      </label>
+      <label>বিবরণ
+        <textarea name="description" rows="3" placeholder="গল্পটা সম্পর্কে দুই-তিন লাইন…">${esc(v.description || "")}</textarea>
+      </label>
+      <label style="display:flex;gap:.6rem;align-items:center;font-weight:500">
+        <input type="checkbox" name="isShort" style="width:auto;min-height:auto" ${v.isShort ? "checked" : ""}>
+        এটি একটি Shorts (খাড়া ভিডিও)
+      </label>
+      <p class="demo-note" style="margin:0">আপলোডের পর ভিডিওটি “পর্যালোচনার অপেক্ষায়” থাকবে। স্টুডিও থেকে অনুমোদন দিলেই সাইটে প্রকাশ হবে।</p>
+      <button class="btn btn-primary" type="submit">${editing ? "পরিবর্তন সেভ করুন" : "আপলোড করুন"}</button>
+    </form>`);
+    $("#uploadForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const scenes = ["house", "lift", "pond", "bus", "train", "phone"];
+      const data = {
+        title: String(fd.get("title")).trim(),
+        category: String(fd.get("category")),
+        duration: String(fd.get("duration") || "৫:০০").trim(),
+        series: String(fd.get("series") || "").trim(),
+        part: Number(fd.get("part") || 0),
+        youtube: String(fd.get("youtube") || "").trim(),
+        description: String(fd.get("description") || "").trim(),
+        premise: String(fd.get("description") || "").trim().slice(0, 140),
+        isShort: !!fd.get("isShort"),
+        channel: state.channel.name,
+        views: "নতুন", age: "এইমাত্র"
+      };
+      if (editing) {
+        Object.assign(editing, data);
+        toast("পরিবর্তন সেভ হয়েছে");
+      } else {
+        state.userVideos.unshift(Object.assign({
+          id: "user-" + Date.now(),
+          status: "pending",
+          scene: scenes[Math.floor(Math.random() * scenes.length)],
+          hue: [348, 262, 190, 28, 96, 210][Math.floor(Math.random() * 6)]
+        }, data));
+        toast("আপলোড হয়েছে — পর্যালোচনার অপেক্ষায় আছে");
+      }
+      saveState(); closeModal(); renderHome(); renderStudio();
+      if (!editing) goNav("studio");
+    });
+  });
+}
+function studioItem(v) {
+  return `<div class="studio-item">
+    <span class="thumb">${sceneArt(v, false)}${partBadge(v)}</span>
+    <div>
+      <strong>${esc(v.title)}</strong>
+      <div class="card-meta">${esc(v.category)}${v.series ? " · " + esc(v.series) : ""} · ${esc(v.duration || "")}
+        · ${v.status === "pending" ? "<span style='color:var(--gold);font-weight:700'>পর্যালোচনার অপেক্ষায়</span>" : "প্রকাশিত ✓"}</div>
+      <div class="studio-actions">
+        ${v.status === "pending" ? `<button class="small-btn approve" data-approve="${esc(v.id)}">অনুমোদন দিয়ে প্রকাশ করুন</button>` : ""}
+        <button class="small-btn" data-watch="${esc(v.id)}">দেখুন</button>
+        <button class="small-btn" data-edit="${esc(v.id)}">সম্পাদনা</button>
+        <button class="small-btn danger" data-delete="${esc(v.id)}">মুছে ফেলুন</button>
+      </div>
+    </div>
+  </div>`;
+}
+function renderStudio() {
+  const box = $("#studioContent");
+  if (!state.profile || !state.channel) {
+    box.innerHTML = `<div class="panel">
+      <h2>আগে অ্যাকাউন্ট তৈরি করুন</h2>
+      <p class="card-meta" style="margin-bottom:1rem">নিজের চ্যানেল খুললেই ভিডিও আপলোড, সম্পাদনা আর প্রকাশ করা যাবে।</p>
+      <button class="btn btn-primary" id="studioSignup">অ্যাকাউন্ট তৈরি করুন</button>
+    </div>`;
+    $("#studioSignup").addEventListener("click", () => openAuthForm(true));
+    return;
+  }
+  const mine = state.userVideos;
+  const pending = mine.filter(v => v.status === "pending");
+  const published = mine.filter(v => v.status === "published");
+  box.innerHTML = `
+  <div class="studio-grid">
+    <div class="panel">
+      <h2>${esc(state.channel.name)}</h2>
+      <p class="card-meta">${esc(state.channel.bio || "")}</p>
+      <p class="card-meta" style="margin:.6rem 0 1rem">প্রকাশিত: ${toBn(published.length)}টি · পর্যালোচনার অপেক্ষায়: ${toBn(pending.length)}টি</p>
+      <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+        <button class="btn btn-primary" id="studioUpload">＋ নতুন ভিডিও আপলোড</button>
+        <button class="btn btn-ghost" id="studioChannel">আমার চ্যানেল দেখুন</button>
+      </div>
+      <h2 style="margin-top:1.8rem">যোগাযোগ / অভিযোগের বার্তা</h2>
+      ${state.messages.length ? state.messages.map(m => `
+        <div class="message-item">
+          <strong>${esc(m.type)}</strong> · ${esc(m.name)}${m.contact ? " · " + esc(m.contact) : ""}
+          <div class="card-meta">${esc(m.message)}</div>
+        </div>`).join("") : `<p class="empty-note">এখনো কোনো বার্তা আসেনি। ফুটারের ফর্ম থেকে পাঠালে এখানে দেখা যাবে।</p>`}
+    </div>
+    <div class="panel">
+      <h2>আমার ভিডিও</h2>
+      ${mine.length ? mine.map(studioItem).join("") :
+        `<p class="empty-note">এখনো কোনো ভিডিও আপলোড করেননি। “নতুন ভিডিও আপলোড” দিয়ে শুরু করুন।</p>`}
+    </div>
+  </div>`;
+  $("#studioUpload").addEventListener("click", () => openUploadForm(null));
+  $("#studioChannel").addEventListener("click", () => openChannel(state.channel.name));
+  box.querySelectorAll("[data-approve]").forEach(btn => btn.addEventListener("click", () => {
+    const v = state.userVideos.find(x => x.id === btn.dataset.approve);
+    if (v) { v.status = "published"; v.age = "এইমাত্র"; saveState(); renderHome(); renderStudio(); toast("ভিডিও প্রকাশ হয়েছে!"); }
+  }));
+  box.querySelectorAll("[data-edit]").forEach(btn => btn.addEventListener("click", () => {
+    const v = state.userVideos.find(x => x.id === btn.dataset.edit);
+    if (v) openUploadForm(v);
+  }));
+  box.querySelectorAll("[data-delete]").forEach(btn => btn.addEventListener("click", () => {
+    state.userVideos = state.userVideos.filter(x => x.id !== btn.dataset.delete);
+    saveState(); renderHome(); renderStudio(); toast("ভিডিও মুছে ফেলা হয়েছে");
+  }));
+}
+
+/* ---------- Theme ---------- */
+function applyTheme() {
+  document.documentElement.dataset.theme = state.theme === "light" ? "light" : "dark";
+  $("#themeToggle").textContent = state.theme === "light" ? "☀" : "☾";
+  $("#themeToggle").title = state.theme === "light" ? "ডার্ক মোডে যান" : "লাইট মোডে যান";
+}
+
+/* ---------- Global wiring ---------- */
+function setCategory(cat) {
+  activeCategory = cat;
+  renderHome();
+  showView("home");
+}
+document.addEventListener("click", (e) => {
+  const watch = e.target.closest("[data-watch]");
+  if (watch) { openWatch(watch.dataset.watch); return; }
+  const series = e.target.closest("[data-series]");
+  if (series) { openSeries(series.dataset.series); return; }
+  const nav = e.target.closest("[data-nav]");
+  if (nav) { goNav(nav.dataset.nav); return; }
+  const chip = e.target.closest("[data-chip]");
+  if (chip) { setCategory(chip.dataset.chip); return; }
+  const chipLink = e.target.closest("[data-chip-link]");
+  if (chipLink) { setCategory(chipLink.dataset.chipLink); return; }
+  const catLink = e.target.closest("[data-category-link]");
+  if (catLink) { setCategory(catLink.dataset.categoryLink); return; }
+});
+
+function bindSearch(input, other) {
+  input.addEventListener("input", () => {
+    searchQuery = input.value;
+    other.value = input.value;
+    renderHome();
+    if (!$("#view-home").classList.contains("is-active")) showView("home");
+  });
+}
+
+function init() {
+  applyTheme();
+  renderAuth();
+  renderHome();
+  setupHero();
+  $("#year").textContent = toBn(new Date().getFullYear());
+
+  $("#themeToggle").addEventListener("click", () => {
+    state.theme = state.theme === "light" ? "dark" : "light";
+    saveState(); applyTheme();
+    toast(state.theme === "light" ? "লাইট মোড চালু হয়েছে" : "ডার্ক মোড চালু হয়েছে");
+  });
+  $("#uploadBtn").addEventListener("click", () => openUploadForm(null));
+  bindSearch($("#searchInput"), $("#searchInputMobile"));
+  bindSearch($("#searchInputMobile"), $("#searchInput"));
+  $("#clearFilter").addEventListener("click", () => {
+    activeCategory = "সব"; searchQuery = "";
+    $("#searchInput").value = ""; $("#searchInputMobile").value = "";
+    renderHome();
+  });
+
+  $("#modalClose").addEventListener("click", closeModal);
+  $("#modalBackdrop").addEventListener("click", (e) => {
+    if (e.target === e.currentTarget) closeModal();
+  });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
+
+  $("#contactForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    state.messages.unshift({
+      name: String(fd.get("name")).trim(),
+      contact: String(fd.get("contact") || "").trim(),
+      type: String(fd.get("type")),
+      message: String(fd.get("message")).trim(),
+      at: new Date().toISOString()
+    });
+    saveState();
+    e.target.reset();
+    $("#contactSuccess").hidden = false;
+    toast("বার্তা পাঠানো হয়েছে");
+  });
+
+  $("#privacyBtn").addEventListener("click", () => openModal("গোপনীয়তা নীতি", `
+    <p class="legal-text">এই ডেমো সংস্করণে আপনার অ্যাকাউন্ট, লাইক, সেভ, দেখার অগ্রগতি ও বার্তা শুধু আপনার নিজের ব্রাউজারেই (localStorage) থাকে। কোনো তথ্য সার্ভারে পাঠানো হয় না।
+
+আসল লাইভ সংস্করণে অ্যাকাউন্ট ও ডেটাবেসের জন্য Supabase ব্যবহার করা হবে, তখন এই নীতি হালনাগাদ করা হবে।</p>`));
+  $("#termsBtn").addEventListener("click", () => openModal("শর্তাবলি", `
+    <p class="legal-text">আঁধার গল্পে আপলোড করা ভিডিওর দায়িত্ব আপলোডকারীর নিজের। অন্যের কপিরাইট করা ভিডিও আপলোড করা যাবে না।
+
+পর্যালোচনায় আপত্তিকর বা কপিরাইট লঙ্ঘনকারী ভিডিও প্রকাশ করা হবে না এবং মুছে ফেলা হতে পারে।</p>`));
+}
+
+document.addEventListener("DOMContentLoaded", init);
