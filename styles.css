@@ -632,10 +632,17 @@ video,img{max-width:100%}
   .chips{padding:.85rem .8rem .15rem}
   .shelf-wrap{padding:1rem .8rem .35rem}
   .page-wrap{padding:1.1rem .8rem 2.4rem}
-  .shelf{grid-auto-columns:minmax(0,68vw);gap:.8rem}
-  .shorts-shelf{grid-auto-columns:minmax(0,38vw)}
-  .top10-shelf{grid-auto-columns:minmax(0,84vw)}
+  /* Fixed column widths: minmax(0,...) let every card squeeze into one row */
+  .shelf{grid-auto-columns:min(68vw,260px);gap:.8rem;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .shorts-shelf{grid-auto-columns:min(38vw,150px)}
+  .top10-shelf{grid-auto-columns:min(86vw,330px)}
+  .shelf>*{min-width:0}
   .top10-rank{font-size:2.7rem}
+  .card-title{word-break:normal;overflow-wrap:break-word}
+  .card-meta{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .card-channel{white-space:nowrap;overflow:hidden}
+  .fear-meter{flex-wrap:wrap}
+  .fear-dot{width:13px}
   .video-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
   .shorts-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem}
   .card-body{padding:.65rem .7rem .8rem}
@@ -652,6 +659,14 @@ video,img{max-width:100%}
   .mood-panel{gap:.8rem}
   .mood-controls{flex-basis:100%}
   .watch-title{font-size:1.35rem}
+  .watch-layout{grid-template-columns:minmax(0,1fr);gap:1rem}
+  .watch-layout>*{min-width:0}
+  .watch-title,.watch-meta{overflow-wrap:break-word}
+  .player-bar{gap:.5rem}
+  .player-bar .progress-track{min-width:0}
+  .channel-row{flex-wrap:wrap;gap:.6rem}
+  .channel-row .spacer{display:none}
+  .channel-row .btn{margin-left:auto;padding:.55rem .85rem}
   .action-btn{padding:.48rem .8rem}
   .upnext-item{grid-template-columns:112px 1fr}
   .episode-row{grid-template-columns:44px 1fr auto;gap:.65rem;padding:.75rem .8rem}
