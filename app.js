@@ -1,10 +1,15 @@
 "use strict";
 /* ভয়াল (BHOYAL) — static demo (bhoyal.vercel.app). All data is browser-local (localStorage). */
 
-const CATEGORIES = ["সব", "ডিটেকটিভ হরর", "গ্রামের গল্প", "শহরের গল্প", "সত্য ঘটনা"];
+const CATEGORIES = ["সব", "ভূতের গল্প", "হরর", "রহস্য", "ডিটেকটিভ হরর", "গ্রামের গল্প", "শহরের গল্প", "সত্য ঘটনা"];
 const MAIN_CHANNEL = "ভয়াল";
 
 const SEED_VIDEOS = [
+  {id:"launch-13-1", title:"শেষ লঞ্চের তেরো নম্বর টিকিট | পার্ট ১ — বাড়তি নাম", series:"শেষ লঞ্চের তেরো নম্বর টিকিট", part:1, category:"ডিটেকটিভ হরর", categories:["ভূতের গল্প","হরর","রহস্য","ডিটেকটিভ হরর"], tags:["ভূতের গল্প","হরর গল্প","লঞ্চ","রহস্য","বাংলা অ্যানিমেশন","detective horror","ghost story bangla"], duration:"০:৩১", views:"নতুন", age:"আজ", scene:"house", hue:210, channel:MAIN_CHANNEL, fear:4, real:true,
+   thumbB64:"https://raw.githubusercontent.com/mdeftikharuzzaman-star/-/main/assets/launch-part1-thumb.jpg.b64",
+   videoB64:[1,2,3,4].map(i => "https://raw.githubusercontent.com/mdeftikharuzzaman-star/-/main/assets/launch-part1.mp4.b64." + i),
+   premise:"শীতের রাতে সদরঘাট থেকে ছাড়ল পুরনো লঞ্চ এম ভি সুরমা। টিকিট চেকার আরিফ যাত্রীর তালিকা গুনতে গিয়ে দেখল, তালিকায় একটা নাম বেশি! কে এই বাড়তি যাত্রী? শুরু হলো এক ভয়ংকর রহস্য।",
+   description:"শীতের রাতে সদরঘাট থেকে ছাড়ল পুরনো লঞ্চ এম ভি সুরমা। টিকিট চেকার আরিফ যাত্রীর তালিকা গুনতে গিয়ে দেখল, তালিকায় একটা নাম বেশি! কে এই বাড়তি যাত্রী? শুরু হলো এক ভয়ংকর রহস্য।"},
   {id:"sat-tala-1", title:"সাত তলার ওপরে — লিফট থামল অষ্টম তলায়", series:"সাত তলার ওপরে", part:1, category:"ডিটেকটিভ হরর", duration:"৫:৪২", views:"১.২ লাখ", age:"২ দিন আগে", scene:"lift", hue:348, channel:MAIN_CHANNEL, premise:"ছয় তলার বিল্ডিংয়ে লিফট থামল এমন এক তলায়, যেই তলাটাই নেই। নাইট গার্ড রফিক দরজা খুলতেই দেখল, অন্ধকার করিডরে সারি দিয়ে দাঁড়িয়ে আছে চাবি হাতে মানুষ।", description:"সাত তলার ওপরে সিরিজের প্রথম পার্ট।\nরাত বারোটার পর লিফট নিজে নিজে উঠে যায় অষ্টম তলায়। রফিককে বের করতে হবে, এই বিল্ডিংয়ে আসলে কী লুকিয়ে আছে।"},
   {id:"sat-tala-2", title:"সাত তলার ওপরে — চাবিওয়ালাদের মিছিল", series:"সাত তলার ওপরে", part:2, category:"ডিটেকটিভ হরর", duration:"৫:৫৮", views:"৯৮ হাজার", age:"১ দিন আগে", scene:"lift", hue:340, channel:MAIN_CHANNEL, premise:"প্রতিটি চাবি একেকটা বন্ধ দরজার। রফিক খুঁজতে থাকে কোন দরজার পেছনে তার নিজের নাম লেখা।", description:"সাত তলার ওপরে — পার্ট ২।\nচাবিওয়ালারা কথা বলে না, শুধু ইশারা করে। একটা দরজা খুলতেই বেরিয়ে আসে ত্রিশ বছর আগের এক রাতের গন্ধ।"},
   {id:"sat-tala-3", title:"সাত তলার ওপরে — শেষ দরজা", series:"সাত তলার ওপরে", part:3, category:"ডিটেকটিভ হরর", duration:"৬:১০", views:"৮৭ হাজার", age:"আজ", scene:"lift", hue:355, channel:MAIN_CHANNEL, premise:"শেষ দরজার ওপাশে যা আছে, তা দেখলে আর ফেরা যায় না। রফিক তবু চাবিটা ঘোরায়।", description:"সাত তলার ওপরে — শেষ পার্ট।\nসব রহস্যের উত্তর একটা ঘরে। কিন্তু উত্তরটা জানার দাম দিতে হবে রফিককেই।"},
@@ -24,7 +29,7 @@ const SEED_VIDEOS = [
   {id:"short-4", title:"রাত তিনটায় কল এলে ধরবেন?", series:"", part:0, category:"সত্য ঘটনা", duration:"০:৫৯", views:"২.৯ লাখ", age:"৪ দিন আগে", scene:"phone", hue:215, channel:MAIN_CHANNEL, isShort:true, premise:"", description:"সত্য ঘটনার ছোট্ট ঝলক।"}
 ];
 
-const FEATURED_IDS = ["sat-tala-1", "pukur-1", "phonecall-1", "shesh-bus-1", "jomidar-1"];
+const FEATURED_IDS = ["launch-13-1", "sat-tala-1", "pukur-1", "phonecall-1", "shesh-bus-1", "jomidar-1"];
 
 /* ---------- State ---------- */
 const STATE_KEY = "bhoyalStateV1";
@@ -96,10 +101,44 @@ function youtubeId(url) {
   const m = String(url).match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
   return m ? m[1] : null;
 }
+/* Real uploads are stored as base64 text in the GitHub repo and decoded to Blob URLs */
+const _b64Cache = {};
+function assetUrl(url) {
+  if (/^(localhost|127\.)/.test(location.hostname))
+    return url.replace("https://raw.githubusercontent.com/mdeftikharuzzaman-star/-/main/", "");
+  return url;
+}
+function loadB64(url, type) {
+  const key = Array.isArray(url) ? url.join("|") : url;
+  if (!_b64Cache[key]) {
+    const urls = Array.isArray(url) ? url : [url];
+    _b64Cache[key] = Promise.all(urls.map(u => fetch(assetUrl(u)).then(r => {
+      if (!r.ok) throw new Error("asset " + r.status);
+      return r.text();
+    }))).then(parts => parts.join("")).then(t => {
+      const bin = atob(t.replace(/\s/g, ""));
+      const arr = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      return URL.createObjectURL(new Blob([arr], { type }));
+    });
+  }
+  return _b64Cache[key];
+}
+function loadB64Assets() {
+  $$("img[data-b64src]").forEach(img => {
+    if (img.dataset.loaded) return;
+    img.dataset.loaded = "1";
+    loadB64(img.dataset.b64src, "image/jpeg")
+      .then(u => { img.src = u; })
+      .catch(() => { img.dataset.loaded = ""; });
+  });
+}
 function initialOf(name) { return (name || "?").trim().charAt(0) || "?"; }
 
 /* ---------- Generated poster art (CSS/SVG, no copied images) ---------- */
 function sceneArt(video, tall) {
+  if (video.thumbB64)
+    return `<img class="thumb-img" data-b64src="${esc(video.thumbB64)}" alt="${esc(video.title || "")}" loading="lazy">`;
   const h = video.hue != null ? video.hue : 348;
   const gid = "g" + Math.abs((video.id || "x").split("").reduce((a, c) => a + c.charCodeAt(0), 0)) + (tall ? "t" : "w");
   const W = tall ? 360 : 640, H = tall ? 640 : 360;
@@ -173,6 +212,7 @@ function videoCard(v) {
   return `<button class="video-card" data-watch="${esc(v.id)}" aria-label="${esc(v.title)}">
     <span class="thumb">${sceneArt(v, false)}<span class="hover-play" aria-hidden="true">▶</span>${partBadge(v)}
       ${v.status === "pending" ? `<span class="pending-badge">পর্যালোচনার অপেক্ষায়</span>` : ""}
+      ${v.real ? `<span class="real-badge">● নতুন আসল আপলোড</span>` : ""}
       <span class="duration">${esc(v.duration || "")}</span>
       ${p.percent > 0 ? `<span class="progress-track"><span class="progress-fill" style="display:block;width:${Math.min(100, p.percent)}%"></span></span>` : ""}
     </span>
@@ -297,11 +337,12 @@ function renderChips() {
   $("#categoryChips").innerHTML = CATEGORIES.map(c =>
     `<button class="chip ${c === activeCategory ? "is-active" : ""}" data-chip="${esc(c)}">${esc(c)}</button>`).join("");
 }
+function catsOf(v) { return v.categories && v.categories.length ? v.categories : [v.category]; }
 function filteredVideos() {
   return catalog().filter(v => {
-    const catOk = activeCategory === "সব" || v.category === activeCategory;
+    const catOk = activeCategory === "সব" || catsOf(v).includes(activeCategory);
     const q = searchQuery.trim();
-    const qOk = !q || (v.title + " " + (v.series || "") + " " + v.category + " " + aliasesOf(v)).toLowerCase().includes(q.toLowerCase());
+    const qOk = !q || (v.title + " " + (v.series || "") + " " + catsOf(v).join(" ") + " " + (v.tags || []).join(" ") + " " + (v.description || "") + " " + aliasesOf(v)).toLowerCase().includes(q.toLowerCase());
     return catOk && qOk;
   });
 }
@@ -336,14 +377,15 @@ function renderHome() {
   $("#allSeriesGrid").innerHTML = series.map(seriesCard).join("");
 
   const regular = all.filter(v => !v.isShort);
-  $("#newShelf").innerHTML = regular.slice().reverse().slice(0, 10).map(videoCard).join("");
+  $("#newShelf").innerHTML = regular.filter(v => v.real)
+    .concat(regular.filter(v => !v.real).slice().reverse()).slice(0, 10).map(videoCard).join("");
   const shorts = all.filter(v => v.isShort);
   $("#shortsShelf").innerHTML = shorts.map(shortCard).join("");
   $("#allShortsGrid").innerHTML = shorts.map(shortCard).join("");
   $("#trendingShelf").innerHTML = regular.slice(0, 10).map(videoCard).join("");
 
   $("#categoryShelves").innerHTML = CATEGORIES.slice(1).map(cat => {
-    const items = regular.filter(v => v.category === cat);
+    const items = regular.filter(v => catsOf(v).includes(cat));
     if (!items.length) return "";
     return `<section class="shelf-wrap">
       <div class="shelf-head"><h2>${esc(cat)}</h2>
@@ -382,7 +424,7 @@ function nextPremiere() {
 function renderToday() {
   const regular = catalog().filter(v => !v.isShort);
   if (!regular.length) { $("#todaySection").innerHTML = ""; return; }
-  const v = regular[daySeed() % regular.length];
+  const v = regular.find(x => x.real) || regular[daySeed() % regular.length];
   const dateTxt = new Date().toLocaleDateString("bn-BD", { weekday: "long", day: "numeric", month: "long" });
   $("#todaySection").innerHTML = `
     <div class="today-banner">
@@ -477,7 +519,7 @@ const CATEGORY_TILES = [
 ];
 function renderCategoryTiles() {
   $("#categoryTiles").innerHTML = CATEGORY_TILES.map(t => {
-    const count = catalog().filter(v => v.category === t.name).length;
+    const count = catalog().filter(v => catsOf(v).includes(t.name)).length;
     return `<button class="category-tile" data-chip-link="${esc(t.name)}"
       style="--tile-hue:${t.hue}" aria-label="${esc(t.name)} গল্প দেখুন">
       <span class="tile-icon" aria-hidden="true">${t.icon}</span>
@@ -552,6 +594,7 @@ function renderBecause() {
 
 /* Banglish search aliases */
 const BANGLISH = {
+  "launch":"shesh launch tero number ticket launch bhut horror rohosso sadarghat arif surma",
   "sat-tala":"sat tala lift building guard", "shesh-bus":"shesh bus jatri",
   "pukur":"pukur parer dak nishi gram", "station":"bondho station whistle train",
   "jomidar":"purono jomidarbari ayna bari", "phonecall":"raat tintar phone call sotti ghotona",
@@ -579,7 +622,7 @@ function renderCollection() {
 function renderSearchSuggestions() {
   const names = new Set();
   catalog().forEach(v => { names.add(v.title); if (v.series) names.add(v.series); names.add(v.category); });
-  ["bhut","bhoot","nishi","lift","station","jomidarbari","phone call","sotti ghotona"].forEach(n=>names.add(n));
+  ["bhut","bhoot","nishi","lift","station","jomidarbari","phone call","sotti ghotona","launch","লঞ্চ","তেরো নম্বর টিকিট"].forEach(n=>names.add(n));
   $("#searchSuggestions").innerHTML =
     Array.from(names).map(n => `<option value="${esc(n)}"></option>`).join("");
 }
@@ -617,6 +660,7 @@ function renderNewSections() {
 /* ---------- Atmosphere: reveal, typing, particles, lightning, torch, intro ---------- */
 let revealObserver = null;
 function setupReveal() {
+  loadB64Assets();
   const els = $$(".shelf-wrap, .today-banner, .category-tile, .panel");
   if (REDUCED_MOTION || typeof IntersectionObserver === "undefined") {
     els.forEach(el => el.classList.add("is-revealed"));
@@ -771,6 +815,7 @@ function openSeries(name) {
       }).join("")}
     </div>`;
   showView("series-detail");
+  loadB64Assets();
 }
 
 /* ---------- Watch ---------- */
@@ -799,7 +844,10 @@ function openWatch(id) {
   <div class="watch-layout">
     <div>
       <div class="player" id="playerBox">
-        ${vf
+        ${v.videoB64
+          ? `<video id="realPlayer" controls playsinline preload="auto" style="width:100%;height:100%;background:#000"></video>
+             <div class="player-loading" id="playerLoading">ভিডিও লোড হচ্ছে…</div>`
+          : vf
           ? `<video src="${esc(vf)}" controls playsinline preload="metadata" style="width:100%;height:100%;background:#000"></video>`
           : `<div class="player-poster">${sceneArt(v, false)}</div>
              <button class="play-overlay" id="fakePlayBtn" aria-label="ভিডিও চালান">
@@ -812,7 +860,7 @@ function openWatch(id) {
              </div>`}
       </div>
       <h1 class="watch-title">${esc(v.title)}${v.part ? ` <span class="badge">পার্ট ${toBn(v.part)}</span>` : ""}</h1>
-      <p class="watch-meta">${esc(v.views || "নতুন")} বার দেখা · ${esc(v.age || "এইমাত্র")} · ${esc(v.category)} · ভয়-মাত্রা ${toBn(fearOf(v))}/৫ (${FEAR_LABELS[fearOf(v)]})${v.status === "pending" ? " · পর্যালোচনার অপেক্ষায়" : ""}</p>
+      <p class="watch-meta">${esc(v.views || "নতুন")} বার দেখা · ${esc(v.age || "এইমাত্র")} · ${esc(catsOf(v).join(", "))} · ভয়-মাত্রা ${toBn(fearOf(v))}/৫ (${FEAR_LABELS[fearOf(v)]})${v.status === "pending" ? " · পর্যালোচনার অপেক্ষায়" : ""}</p>
       <div class="action-row">
         <button class="action-btn ${liked ? "is-on" : ""}" id="likeBtn">♥ লাইক</button>
         <button class="action-btn ${saved ? "is-on" : ""}" id="saveBtn">🔖 সেভ করুন</button>
@@ -828,7 +876,7 @@ function openWatch(id) {
           ${subscribed ? "সাবস্ক্রাইব করা আছে ✓" : "সাবস্ক্রাইব করুন"}
         </button>
       </div>
-      <div class="description">${esc(v.description || v.premise || "")}</div>
+      <div class="description">${esc(v.description || v.premise || "")}${v.tags && v.tags.length ? `<div class="tag-row">${v.tags.map(t => `<span class="tag-chip">#${esc(t)}</span>`).join("")}</div>` : ""}</div>
       ${nextPart ? `<div class="next-part-cta">
         <button class="btn btn-primary" data-watch="${esc(nextPart.id)}">পরের পার্ট দেখুন — পার্ট ${toBn(nextPart.part)} ›</button>
       </div>` : ""}
@@ -860,6 +908,19 @@ function openWatch(id) {
     </aside>
   </div>`;
   showView("watch");
+  loadB64Assets();
+  if (v.videoB64) {
+    const player = $("#realPlayer");
+    if (v.thumbB64) loadB64(v.thumbB64, "image/jpeg").then(u => { player.poster = u; }).catch(() => {});
+    loadB64(v.videoB64, "video/mp4").then(u => {
+      player.src = u;
+      const l = $("#playerLoading"); if (l) l.remove();
+      const pr = player.play(); if (pr && pr.catch) pr.catch(() => {});
+    }).catch(() => {
+      const l = $("#playerLoading");
+      if (l) l.textContent = "ভিডিও লোড হয়নি — ইন্টারনেট চেক করে আবার চেষ্টা করুন";
+    });
+  }
 
   $("#likeBtn").addEventListener("click", () => {
     state.likes[v.id] = !state.likes[v.id]; saveState(); openWatch(v.id);
