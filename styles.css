@@ -442,7 +442,7 @@ a{color:inherit}
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
 
-/* ---------- ভয়াল (BHOYAL): logo, animation pack, new sections ---------- */
+/* ---------- logo, animation pack, sections ---------- */
 .logo-ring{stroke:var(--accent);stroke-width:1.6}
 .logo-eye-outline{fill:rgba(255,255,255,.04);stroke:var(--gold);stroke-width:2.6;stroke-linejoin:round}
 .logo-iris{fill:var(--accent);filter:drop-shadow(0 0 5px rgba(229,50,62,.85));animation:irisPulse 3.2s ease-in-out infinite}
@@ -703,3 +703,13 @@ video,img{max-width:100%}
 .player-loading{position:absolute;inset:auto 0 0 0;padding:.8rem 1rem;background:linear-gradient(0deg,rgba(0,0,0,.85),transparent);color:#fff;font-weight:600;text-align:center;pointer-events:none}
 .tag-row{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.9rem}
 .tag-chip{background:var(--surface-2);border:1px solid var(--border);color:var(--gold);border-radius:999px;padding:.12rem .7rem;font-size:.85rem;font-weight:600}
+
+/* ---------- DEAD ZONE logo ---------- */
+.brand-logo{height:46px;width:auto;max-width:200px;display:block;object-fit:contain}
+.footer-logo-img{height:64px;width:auto;max-width:260px;display:block;object-fit:contain}
+.intro-logo-img{width:min(420px,82vw);height:auto;display:block;margin:0 auto;filter:drop-shadow(0 0 26px rgba(200,30,43,.45))}
+[data-theme="light"] .brand-logo,[data-theme="light"] .footer-logo-img{background:#0b0709;border-radius:10px;padding:4px 8px}
+@media (max-width:640px){
+  .brand-logo{height:38px;max-width:150px}
+  .footer-logo-img{height:52px;max-width:210px}
+}
