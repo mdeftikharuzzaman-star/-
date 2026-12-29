@@ -128,7 +128,7 @@ function loadB64Assets() {
   $$("img[data-b64src]").forEach(img => {
     if (img.dataset.loaded) return;
     img.dataset.loaded = "1";
-    loadB64(img.dataset.b64src, "image/jpeg")
+    loadB64(img.dataset.b64src, img.dataset.b64src.includes(".png") ? "image/png" : "image/jpeg")
       .then(u => { img.src = u; })
       .catch(() => { img.dataset.loaded = ""; });
   });
