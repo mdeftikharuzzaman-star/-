@@ -768,3 +768,9 @@ video,img{max-width:100%}
 }
 .duo-wrap{grid-template-columns:minmax(0,1fr)}
 .duo-wrap .countdown{max-width:760px}
+
+/* ---------- ভূতের গল্প (2D Animation) / upcoming (2026-12-29) ---------- */
+.upcoming-badge{position:absolute;left:.5rem;bottom:.5rem;background:var(--gold,#e8c476);color:#2a1a02;border-radius:999px;padding:.08rem .65rem;font-size:.8rem;font-weight:700;z-index:2;box-shadow:0 4px 14px rgba(0,0,0,.5)}
+.upcoming-badge--static{position:static;display:inline-block}
+.player-coming{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7rem;text-align:center;padding:1rem;background:linear-gradient(0deg,rgba(0,0,0,.72),rgba(0,0,0,.25) 55%,transparent);color:#fff}
+.player-coming p{margin:0;font-weight:600;text-shadow:0 2px 10px rgba(0,0,0,.8)}

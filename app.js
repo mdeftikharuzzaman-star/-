@@ -1,15 +1,28 @@
 "use strict";
 /* DEAD ZONE — static site (bhoyal.vercel.app). All data is browser-local (localStorage). */
 
-const CATEGORIES = ["সব", "ভূতের গল্প", "হরর", "রহস্য"];
+const CATEGORIES = ["সব", "ভূতের গল্প", "হরর", "রহস্য", "2D Animation"];
 const MAIN_CHANNEL = "DEAD ZONE";
 
 const SEED_VIDEOS = [
-  {id:"launch-13-1", title:"শেষ লঞ্চের তেরো নম্বর টিকিট | পার্ট ১ — বাড়তি নাম", series:"শেষ লঞ্চের তেরো নম্বর টিকিট", part:1, category:"ডিটেকটিভ হরর", categories:["ভূতের গল্প","হরর","রহস্য","ডিটেকটিভ হরর"], tags:["ভূতের গল্প","হরর গল্প","লঞ্চ","রহস্য","বাংলা অ্যানিমেশন","detective horror","ghost story bangla"], duration:"০:৩১", views:"নতুন", age:"আজ", scene:"house", hue:210, channel:MAIN_CHANNEL, fear:4, real:true,
+  {id:"launch-13-1", title:"শেষ লঞ্চের তেরো নম্বর টিকিট | পার্ট ১ — বাড়তি নাম", series:"শেষ লঞ্চের তেরো নম্বর টিকিট", part:1, category:"ডিটেকটিভ হরর", categories:["ভূতের গল্প","হরর","রহস্য","ডিটেকটিভ হরর"], tags:["ভূতের গল্প","হরর গল্প","লঞ্চ","রহস্য","বাংলা অ্যানিমেশন","detective horror","ghost story bangla"], duration:"৩:৫২", views:"নতুন", age:"আজ", scene:"house", hue:210, channel:MAIN_CHANNEL, fear:4, real:true,
+   thumb:"assets/launch-part1-thumb.jpg",
    thumbB64:"https://raw.githubusercontent.com/mdeftikharuzzaman-star/-/main/assets/launch-part1-thumb.jpg.b64",
-   videoB64:[1,2,3,4].map(i => "https://raw.githubusercontent.com/mdeftikharuzzaman-star/-/main/assets/launch-part1.mp4.b64." + i),
+   videoSrc:"assets/launch-part1.mp4",
+   videoB64:Array.from({length:25}, (_, i) => "https://raw.githubusercontent.com/mdeftikharuzzaman-star/-/main/assets/launch-part1.mp4.b64." + (i + 1)),
    premise:"শীতের রাতে সদরঘাট থেকে ছাড়ল পুরনো লঞ্চ এম ভি সুরমা। টিকিট চেকার আরিফ যাত্রীর তালিকা গুনতে গিয়ে দেখল, তালিকায় একটা নাম বেশি! কে এই বাড়তি যাত্রী? শুরু হলো এক ভয়ংকর রহস্য।",
-   description:"শীতের রাতে সদরঘাট থেকে ছাড়ল পুরনো লঞ্চ এম ভি সুরমা। টিকিট চেকার আরিফ যাত্রীর তালিকা গুনতে গিয়ে দেখল, তালিকায় একটা নাম বেশি! কে এই বাড়তি যাত্রী? শুরু হলো এক ভয়ংকর রহস্য।"},
+   description:"শীতের রাতে সদরঘাট থেকে ছাড়ল পুরনো লঞ্চ এম ভি সুরমা। টিকিট চেকার আরিফ যাত্রীর তালিকা গুনতে গিয়ে দেখল — তালিকায় একটা নাম বেশি! কেবিন ৩০২ খালি থাকার কথা, অথচ ভেতরে ভেজা বিছানা আর জানালায় ভেজা হাতের ছাপ। কে এই বাড়তি যাত্রী, আর নুসরাত নামটা তালিকায় এলো কোথা থেকে?\nDEAD ZONE-এর প্রথম ভিডিওর প্রথম পার্ট। পরের পার্ট শিগগিরই আসছে ইনশাআল্লাহ।"},
+  /* ভূতের গল্প (2D Animation) — স্যারের নির্দেশ (2026-12-30): এই ভিডিও হোমে শুধু
+     "ভূতের গল্প" সেকশনেই দেখাবে, অন্য কোনো shelf-এ নয় (onlySection flag)।
+     সার্চ/ক্যাটাগরি ফিল্টারে পাওয়া যাবে। প্লেয়ার: আগে সরাসরি ফাইল (videoSrc,
+     Vercel থেকে stream হয়), ফাইল না পেলে base64 chunk (38টি, প্রতি ~1.4MB) থেকে চলবে। */
+  {id:"bish-taka-2", title:"বিশ টাকার রিচার্জ — দ্বিতীয় পর্ব: খাতার পাতা", series:"বিশ টাকার রিচার্জ", part:2, category:"ভূতের গল্প", categories:["ভূতের গল্প","হরর","রহস্য","2D Animation"], section:"ভূতের গল্প", format:"2D Animation", tags:["ভূতের গল্প","বাংলা ভূতের গল্প","হরর গল্প","রহস্য গল্প","2D অ্যানিমেশন","বাংলা অ্যানিমেশন","বিশ টাকার রিচার্জ","খাতার পাতা","ফোনকল হরর","ghost story bangla","bangla horror animation","2d animation bangla","dead zone"], duration:"৫:১৮", views:"নতুন", age:"আজ", scene:"phone", hue:160, channel:MAIN_CHANNEL, fear:4, real:true, onlySection:"ভূতের গল্প",
+   thumb:"assets/bish-taka-part2-thumb.jpg",
+   thumbB64:"https://raw.githubusercontent.com/mdeftikharuzzaman-star/-/main/assets/bish-taka-part2-thumb.jpg.b64",
+   videoSrc:"assets/bish-taka-part2.mp4",
+   videoB64:Array.from({length:38}, (_, i) => "https://raw.githubusercontent.com/mdeftikharuzzaman-star/-/main/assets/bish-taka-part2.mp4.b64." + (i + 1)),
+   premise:"দোকানদার মামার পুরোনো খাতায় সুমনের নামের পাশে প্রতি মাসে একই এন্ট্রি — বিশ টাকা, বিশ টাকা, বিশ টাকা। কিন্তু একটা মাসে ‘বিশ’ লেখা আছে অন্য কারো হাতে। সেই হাতটা কার?",
+   description:"সুমন কোথায় গেল — এই প্রশ্নের উত্তর খুঁজতে সাকিব এবার নেমেছে নিজেই। রিচার্জের দোকানের হলুদ হয়ে যাওয়া খাতা, ফার্মেসিতে দুই বছর ধরে পড়ে থাকা ওষুধের প্যাকেট, আর পুরোনো মেসের স্টোররুমে ফেলে যাওয়া একটা ব্যাগ — প্রতিটা সূত্রই সাকিবকে টেনে নিচ্ছে আরও গভীরে।\nকিন্তু খাতার একটা পাতায় এমন কিছু লেখা আছে, যা দোকানদার মামা নিজেও লেখেননি। আর রাত দুইটা তেরোর ফোন এবার শুধু সুমনের মায়ের কাছেই যাচ্ছে না…\nশেষ পর্যন্ত সাকিব কাকে বিশ্বাস করবে — নিজের কানকে, নাকি নিজের গলাকেই?"},
   {id:"sat-tala-1", title:"সাত তলার ওপরে — লিফট থামল অষ্টম তলায়", series:"সাত তলার ওপরে", part:1, category:"ডিটেকটিভ হরর", duration:"৫:৪২", views:"১.২ লাখ", age:"২ দিন আগে", scene:"lift", hue:348, channel:MAIN_CHANNEL, premise:"ছয় তলার বিল্ডিংয়ে লিফট থামল এমন এক তলায়, যেই তলাটাই নেই। নাইট গার্ড রফিক দরজা খুলতেই দেখল, অন্ধকার করিডরে সারি দিয়ে দাঁড়িয়ে আছে চাবি হাতে মানুষ।", description:"সাত তলার ওপরে সিরিজের প্রথম পার্ট।\nরাত বারোটার পর লিফট নিজে নিজে উঠে যায় অষ্টম তলায়। রফিককে বের করতে হবে, এই বিল্ডিংয়ে আসলে কী লুকিয়ে আছে।"},
   {id:"sat-tala-2", title:"সাত তলার ওপরে — চাবিওয়ালাদের মিছিল", series:"সাত তলার ওপরে", part:2, category:"ডিটেকটিভ হরর", duration:"৫:৫৮", views:"৯৮ হাজার", age:"১ দিন আগে", scene:"lift", hue:340, channel:MAIN_CHANNEL, premise:"প্রতিটি চাবি একেকটা বন্ধ দরজার। রফিক খুঁজতে থাকে কোন দরজার পেছনে তার নিজের নাম লেখা।", description:"সাত তলার ওপরে — পার্ট ২।\nচাবিওয়ালারা কথা বলে না, শুধু ইশারা করে। একটা দরজা খুলতেই বেরিয়ে আসে ত্রিশ বছর আগের এক রাতের গন্ধ।"},
   {id:"sat-tala-3", title:"সাত তলার ওপরে — শেষ দরজা", series:"সাত তলার ওপরে", part:3, category:"ডিটেকটিভ হরর", duration:"৬:১০", views:"৮৭ হাজার", age:"আজ", scene:"lift", hue:355, channel:MAIN_CHANNEL, premise:"শেষ দরজার ওপাশে যা আছে, তা দেখলে আর ফেরা যায় না। রফিক তবু চাবিটা ঘোরায়।", description:"সাত তলার ওপরে — শেষ পার্ট।\nসব রহস্যের উত্তর একটা ঘরে। কিন্তু উত্তরটা জানার দাম দিতে হবে রফিককেই।"},
@@ -23,10 +36,22 @@ const SEED_VIDEOS = [
   {id:"jomidar-2", title:"পুরনো জমিদারবাড়ি — সিল করা দরজা", series:"পুরনো জমিদারবাড়ি", part:2, category:"গ্রামের গল্প", duration:"৬:০২", views:"৮০ হাজার", age:"৬ দিন আগে", scene:"house", hue:110, channel:MAIN_CHANNEL, premise:"সিল করা দরজার ওপাশ থেকে প্রতি রাতে শোনা যায় পায়ের শব্দ। আজ দরজাটা নিজে নিজে খুলে গেল।", description:"পুরনো জমিদারবাড়ি — পার্ট ২।\nবাড়ির শেষ উত্তরাধিকারী ফিরে এসেছে। বাড়িটা তাকে চিনতে পেরেছে।"},
   {id:"phonecall-1", title:"রাত তিনটার ফোনকল — সত্য ঘটনা অবলম্বনে", series:"রাত তিনটার ফোনকল", part:1, category:"সত্য ঘটনা", duration:"৪:৪৮", views:"১.৮ লাখ", age:"১ সপ্তাহ আগে", scene:"phone", hue:210, channel:MAIN_CHANNEL, premise:"প্রতি রাত তিনটায় অচেনা নম্বর থেকে কল আসে। ধরলেই শোনা যায় নিজেরই কণ্ঠ, কাঁদছে।", description:"রাত তিনটার ফোনকল — পার্ট ১।\nদর্শকের পাঠানো সত্য ঘটনা অবলম্বনে। নাম ও জায়গা বদলে দেওয়া হয়েছে।"},
   {id:"phonecall-2", title:"রাত তিনটার ফোনকল — কলটা রেকর্ড করা হলো", series:"রাত তিনটার ফোনকল", part:2, category:"সত্য ঘটনা", duration:"৫:১২", views:"১.৪ লাখ", age:"৬ দিন আগে", scene:"phone", hue:225, channel:MAIN_CHANNEL, premise:"এবার কলটা রেকর্ড করা হলো। রেকর্ডিং চালাতেই শোনা গেল, পেছনে আরেকজনও কথা বলছে।", description:"রাত তিনটার ফোনকল — পার্ট ২।\nঘটনাটা এরপর আরও ভয়ংকর দিকে মোড় নেয়।"},
-  {id:"short-1", title:"লিফটে একা থাকলে এই শব্দ শুনলে নামবেন না", series:"", part:0, category:"শহরের গল্প", duration:"০:৪৫", views:"৩.২ লাখ", age:"১ দিন আগে", scene:"lift", hue:348, channel:MAIN_CHANNEL, isShort:true, premise:"", description:"এক মিনিটের ভয়।"},
-  {id:"short-2", title:"পুকুরে নামার আগে গ্রামের বুড়োরা যা বলে", series:"", part:0, category:"গ্রামের গল্প", duration:"০:৫২", views:"২.৭ লাখ", age:"২ দিন আগে", scene:"pond", hue:185, channel:MAIN_CHANNEL, isShort:true, premise:"", description:"গ্রামের পুরনো সতর্কবাণী।"},
-  {id:"short-3", title:"আয়নায় তাকিয়ে তিনবার নাম ডাকলে কী হয়?", series:"", part:0, category:"ডিটেকটিভ হরর", duration:"০:৩৮", views:"৪.১ লাখ", age:"৩ দিন আগে", scene:"house", hue:285, channel:MAIN_CHANNEL, isShort:true, premise:"", description:"চেষ্টা করবেন না।"},
-  {id:"short-4", title:"রাত তিনটায় কল এলে ধরবেন?", series:"", part:0, category:"সত্য ঘটনা", duration:"০:৫৯", views:"২.৯ লাখ", age:"৪ দিন আগে", scene:"phone", hue:215, channel:MAIN_CHANNEL, isShort:true, premise:"", description:"সত্য ঘটনার ছোট্ট ঝলক।"}
+  /* আসল Shorts (2026-12-30, স্যারের নির্দেশ): ডেমো/ভুয়া Shorts সব সরানো হয়েছে।
+     এই দুটো আসল ভিডিও থেকে কাটা, ভয়েসসহ playable vertical Short। */
+  {id:"short-launch-1", title:"তালিকায় একটা নাম বেশি! — শেষ লঞ্চের তেরো নম্বর টিকিট", series:"", part:0, category:"ভূতের গল্প", categories:["ভূতের গল্প","হরর","রহস্য"], tags:["ভূতের গল্প","shorts","লঞ্চ","রহস্য","dead zone"], duration:"০:৪২", views:"নতুন", age:"আজ", scene:"house", hue:210, channel:MAIN_CHANNEL, fear:4, real:true, isShort:true,
+   thumb:"assets/short-launch-part1-thumb.jpg",
+   thumbB64:"https://raw.githubusercontent.com/mdeftikharuzzaman-star/-/main/assets/short-launch-part1-thumb.jpg.b64",
+   videoSrc:"assets/short-launch-part1.mp4",
+   videoB64:Array.from({length:6}, (_, i) => "https://raw.githubusercontent.com/mdeftikharuzzaman-star/-/main/assets/short-launch-part1.mp4.b64." + (i + 1)),
+   premise:"যাত্রীর তালিকায় একটা নাম বেশি — বাড়তি যাত্রীটা কে?",
+   description:"শেষ লঞ্চের তেরো নম্বর টিকিট | পার্ট ১ থেকে সবচেয়ে রহস্যময় মুহূর্ত। পুরো গল্পটা ওয়েবসাইটেই আছে।"},
+  {id:"short-bish-taka-2", title:"আম্মা, ওইটা আমি না! — বিশ টাকার রিচার্জ", series:"", part:0, category:"ভূতের গল্প", categories:["ভূতের গল্প","হরর","রহস্য","2D Animation"], tags:["ভূতের গল্প","shorts","2D অ্যানিমেশন","বিশ টাকার রিচার্জ","dead zone"], duration:"০:৪২", views:"নতুন", age:"আজ", scene:"phone", hue:160, channel:MAIN_CHANNEL, fear:4, real:true, isShort:true,
+   thumb:"assets/short-bish-taka-part2-thumb.jpg",
+   thumbB64:"https://raw.githubusercontent.com/mdeftikharuzzaman-star/-/main/assets/short-bish-taka-part2-thumb.jpg.b64",
+   videoSrc:"assets/short-bish-taka-part2.mp4",
+   videoB64:Array.from({length:3}, (_, i) => "https://raw.githubusercontent.com/mdeftikharuzzaman-star/-/main/assets/short-bish-taka-part2.mp4.b64." + (i + 1)),
+   premise:"ফোনের ওপাশে নিজেরই গলা — কিন্তু ওইটা সে না!",
+   description:"বিশ টাকার রিচার্জ — দ্বিতীয় পর্ব: খাতার পাতা থেকে সবচেয়ে ভয়ংকর মুহূর্ত। পুরো পর্বটা ওয়েবসাইটের ভূতের গল্প সেকশনে আছে।"}
 ];
 
 const FEATURED_IDS = ["launch-13-1", "sat-tala-1", "pukur-1", "phonecall-1", "shesh-bus-1", "jomidar-1"];
@@ -137,8 +162,8 @@ function initialOf(name) { return (name || "?").trim().charAt(0) || "?"; }
 
 /* ---------- Generated poster art (CSS/SVG, no copied images) ---------- */
 function sceneArt(video, tall) {
-  if (video.thumbB64)
-    return `<img class="thumb-img" data-b64src="${esc(video.thumbB64)}" alt="${esc(video.title || "")}" loading="lazy">`;
+  if (video.thumbB64 || video.thumb)
+    return `<img class="thumb-img" ${video.thumb ? `src="${esc(video.thumb)}"` : ""} ${video.thumbB64 ? `data-b64src="${esc(video.thumbB64)}"` : ""} alt="${esc(video.title || "")}" loading="lazy">`;
   const h = video.hue != null ? video.hue : 348;
   const gid = "g" + Math.abs((video.id || "x").split("").reduce((a, c) => a + c.charCodeAt(0), 0)) + (tall ? "t" : "w");
   const W = tall ? 360 : 640, H = tall ? 640 : 360;
@@ -189,7 +214,7 @@ function sceneArt(video, tall) {
 const FEAR_LEVELS = {
   "sat-tala-1":4,"sat-tala-2":4,"sat-tala-3":5,"shesh-bus-1":3,"shesh-bus-2":4,
   "pukur-1":4,"pukur-2":5,"station-1":3,"station-2":4,"jomidar-1":4,"jomidar-2":5,
-  "phonecall-1":5,"phonecall-2":5,"short-1":3,"short-2":2,"short-3":4,"short-4":3
+  "phonecall-1":5,"phonecall-2":5
 };
 const FEAR_LABELS = ["","হালকা শিহরণ","একটু ভয়","মাঝারি ভয়","বেশ ভয়ংকর","ঘুম হারাম"];
 function fearOf(v) { return v.fear || FEAR_LEVELS[v.id] || 3; }
@@ -213,12 +238,13 @@ function videoCard(v) {
     <span class="thumb">${sceneArt(v, false)}<span class="hover-play" aria-hidden="true">▶</span>${partBadge(v)}
       ${v.status === "pending" ? `<span class="pending-badge">পর্যালোচনার অপেক্ষায়</span>` : ""}
       ${v.real ? `<span class="real-badge">● নতুন আসল আপলোড</span>` : ""}
+      ${v.upcoming ? `<span class="upcoming-badge">আসছে শীঘ্রই</span>` : ""}
       <span class="duration">${esc(v.duration || "")}</span>
       ${p.percent > 0 ? `<span class="progress-track"><span class="progress-fill" style="display:block;width:${Math.min(100, p.percent)}%"></span></span>` : ""}
     </span>
     <span class="card-body" style="display:block">
       <span class="card-title">${esc(v.title)}</span>
-      <span class="card-meta" style="display:block">${esc(v.views || "নতুন")} বার দেখা · ${esc(v.age || "এইমাত্র")}</span>
+      <span class="card-meta" style="display:block">${v.upcoming ? `আসছে শীঘ্রই${v.format ? " · " + esc(v.format) : ""}` : `${esc(v.views || "নতুন")} বার দেখা · ${esc(v.age || "এইমাত্র")}`}</span>
       ${fearMeter(v)}
       <span class="card-channel"><span class="avatar">${esc(initialOf(v.channel))}</span>${esc(v.channel || MAIN_CHANNEL)}</span>
     </span>
@@ -342,6 +368,9 @@ function catsOf(v) {
   const raw = v.categories && v.categories.length ? v.categories : [v.category];
   return [...new Set(raw.map(c => OLD_CATEGORY_MAP[c] || c))];
 }
+/* onlySection: হোমে শুধু নির্দিষ্ট সেকশনেই দেখাবে; অন্য shelf/up-next/shuffle-এ নয়।
+   সার্চ ও ক্যাটাগরি ফিল্টারে (filteredVideos) ইচ্ছে করেই রাখা হয়েছে। */
+function inHomeShelves(v) { return !v.onlySection; }
 function filteredVideos() {
   return catalog().filter(v => {
     const catOk = activeCategory === "সব" || catsOf(v).includes(activeCategory);
@@ -371,20 +400,28 @@ function renderHome() {
   const all = catalog();
   const inProgress = all.filter(v => {
     const p = progressOf(v.id);
-    return p.percent > 0 && !p.watched;
+    return inHomeShelves(v) && p.percent > 0 && !p.watched;
   });
   $("#continueSection").hidden = inProgress.length === 0;
   $("#continueShelf").innerHTML = inProgress.map(videoCard).join("");
 
-  const series = seriesList();
+  const series = seriesList().filter(sr => sr.parts.some(inHomeShelves));
   $("#seriesGrid").innerHTML = series.slice(0, 6).map(seriesCard).join("");
   $("#allSeriesGrid").innerHTML = series.map(seriesCard).join("");
 
   const regular = all.filter(v => !v.isShort);
-  const todayUploads = regular.filter(v => v.real || v.age === "আজ");
-  $("#todayUploadShelf").innerHTML = (todayUploads.length ? todayUploads : regular.slice(0, 4))
+  const homeRegular = regular.filter(inHomeShelves);
+  const todayUploads = homeRegular.filter(v => v.real || v.age === "আজ");
+  $("#todayUploadShelf").innerHTML = (todayUploads.length ? todayUploads : homeRegular.slice(0, 4))
     .slice().sort((a, b) => (b.real ? 1 : 0) - (a.real ? 1 : 0)).map(videoCard).join("");
-  $("#allStoriesShelf").innerHTML = regular.slice()
+  const ghostStories = regular.filter(v =>
+    v.section === "ভূতের গল্প" ||
+    (v.format === "2D Animation" && catsOf(v).includes("ভূতের গল্প")));
+  $("#ghostSection").hidden = ghostStories.length === 0;
+  $("#ghostShelf").innerHTML = ghostStories.slice()
+    .sort((a, b) => ((b.real || b.upcoming) ? 1 : 0) - ((a.real || a.upcoming) ? 1 : 0))
+    .map(videoCard).join("");
+  $("#allStoriesShelf").innerHTML = homeRegular.slice()
     .sort((a, b) => (b.real ? 1 : 0) - (a.real ? 1 : 0)).map(videoCard).join("");
   const shorts = all.filter(v => v.isShort);
   $("#shortsShelf").innerHTML = shorts.map(shortCard).join("");
@@ -418,19 +455,19 @@ function nextPremiere() {
   return target;
 }
 function renderComingSoon() {
-  const regular = catalog().filter(v => !v.isShort);
-  const v = regular[(daySeed() + 3) % regular.length];
+  const regular = catalog().filter(v => !v.isShort && inHomeShelves(v));
+  const v = regular.find(x => x.upcoming) || regular[(daySeed() + 3) % regular.length];
   $("#comingSoon").innerHTML = `
     <div class="panel coming-panel">
       <p class="eyebrow">আসছে শীঘ্রই</p>
-      <h2 class="duo-title">${esc(v ? v.series || v.title : "নতুন গল্প")}</h2>
-      <p class="card-meta">পরের পর্ব আসছে আগামীকাল রাত ৯টায়। তৈরি থাকুন…</p>
+      <h2 class="duo-title">${esc(v ? (v.upcoming ? v.title : v.series || v.title) : "নতুন গল্প")}</h2>
+      <p class="card-meta">${v && v.upcoming ? "ভিডিও তৈরি হচ্ছে — শীঘ্রই আসছে। তৈরি থাকুন…" : "পরের পর্ব আসছে আগামীকাল রাত ৯টায়। তৈরি থাকুন…"}</p>
       <div class="countdown" id="countdownTimer" role="timer" aria-label="পরের গল্প আসতে বাকি সময়">
         <span class="cd-box"><strong data-cd="h">--</strong><small>ঘণ্টা</small></span>
         <span class="cd-box"><strong data-cd="m">--</strong><small>মিনিট</small></span>
         <span class="cd-box"><strong data-cd="s">--</strong><small>সেকেন্ড</small></span>
       </div>
-      ${v ? `<button class="btn btn-ghost" data-watch="${esc(v.id)}">আগের পর্ব দেখে নিন</button>` : ""}
+      ${v ? `<button class="btn btn-ghost" data-watch="${esc(v.id)}">${v.upcoming ? "গল্পটা সম্পর্কে জানুন" : "আগের পর্ব দেখে নিন"}</button>` : ""}
     </div>`;
   startCountdown();
 }
@@ -450,7 +487,8 @@ function startCountdown() {
 const CATEGORY_TILES = [
   { name: "ভূতের গল্প", icon: "☾", hue: 160, line: "নিশির ডাক আর পুরনো বাড়ি" },
   { name: "হরর", icon: "◉", hue: 348, line: "ঘুম হারাম করা ভয়" },
-  { name: "রহস্য", icon: "⌕", hue: 262, line: "শেষে টুইস্ট, উত্তর শেষ দৃশ্যে" }
+  { name: "রহস্য", icon: "⌕", hue: 262, line: "শেষে টুইস্ট, উত্তর শেষ দৃশ্যে" },
+  { name: "2D Animation", icon: "▶", hue: 160, line: "হাতে-আঁকা ধাঁচের ভূতের গল্প" }
 ];
 function renderCategoryTiles() {
   $("#categoryTiles").innerHTML = CATEGORY_TILES.map(t => {
@@ -490,7 +528,7 @@ function renderMood() {
     $("#moodLabel").textContent = `ভয়-মাত্রা ${toBn(state.mood)}/৫ — ${FEAR_LABELS[state.mood]}`;
   });
   $("#moodGo").addEventListener("click", () => {
-    const list = catalog().filter(v => !v.isShort && fearOf(v) >= state.mood)
+    const list = catalog().filter(v => !v.isShort && inHomeShelves(v) && fearOf(v) >= state.mood)
       .sort((a, b) => fearOf(b) - fearOf(a));
     $("#resultsSection").hidden = false;
     $("#homeShelves").hidden = true;
@@ -505,7 +543,7 @@ function renderMood() {
   $("#shuffleBtn").addEventListener("click", shuffleStory);
 }
 function shuffleStory() {
-  const pool = catalog().filter(v => !v.isShort);
+  const pool = catalog().filter(v => !v.isShort && inHomeShelves(v));
   if (!pool.length) return;
   const v = pool[Math.floor(Math.random() * pool.length)];
   toast(`আজকের ভয়: ${v.series || v.title}`);
@@ -517,7 +555,7 @@ function renderBecause() {
   const seed = last || (watchedIds.length ? findVideo(watchedIds[watchedIds.length - 1]) : null);
   const section = $("#becauseSection");
   if (!seed) { section.hidden = true; return; }
-  const recs = catalog().filter(v => !v.isShort && v.id !== seed.id &&
+  const recs = catalog().filter(v => !v.isShort && inHomeShelves(v) && v.id !== seed.id &&
     (v.category === seed.category || Math.abs(fearOf(v) - fearOf(seed)) <= 1))
     .sort((a, b) => (b.category === seed.category) - (a.category === seed.category))
     .slice(0, 10);
@@ -533,6 +571,7 @@ const BANGLISH = {
   "sat-tala":"sat tala lift building guard", "shesh-bus":"shesh bus jatri",
   "pukur":"pukur parer dak nishi gram", "station":"bondho station whistle train",
   "jomidar":"purono jomidarbari ayna bari", "phonecall":"raat tintar phone call sotti ghotona",
+  "bish-taka":"bish taka recharge khata pata sumon sakib phone call 2d animation",
   "short":"shorts choto bhoy"
 };
 function aliasesOf(v) {
@@ -740,7 +779,7 @@ function openWatch(id) {
   state.lastWatchedId = id; saveState();
   const parts = v.series ? seriesParts(v.series) : [];
   const nextPart = parts.find(p => p.part === (v.part || 0) + 1) || null;
-  const others = catalog().filter(x => x.id !== v.id && !x.isShort);
+  const others = catalog().filter(x => x.id !== v.id && !x.isShort && inHomeShelves(x));
   const upNext = (nextPart ? [nextPart] : []).concat(
     others.filter(x => x.id !== (nextPart && nextPart.id) && x.category === v.category),
     others.filter(x => x.category !== v.category)
@@ -755,9 +794,15 @@ function openWatch(id) {
   <div class="watch-layout">
     <div>
       <div class="player" id="playerBox">
-        ${v.videoB64
-          ? `<video id="realPlayer" controls playsinline preload="auto" style="width:100%;height:100%;background:#000"></video>
-             <div class="player-loading" id="playerLoading">ভিডিও লোড হচ্ছে…</div>`
+        ${(v.videoSrc || v.videoB64)
+          ? `<video id="realPlayer" ${v.thumb ? `poster="${esc(v.thumb)}"` : ""} controls playsinline preload="metadata" style="width:100%;height:100%;background:#000"></video>
+             <div class="player-loading" id="playerLoading" hidden>ভিডিও লোড হচ্ছে…</div>`
+          : v.upcoming
+          ? `<div class="player-poster">${sceneArt(v, false)}</div>
+             <div class="player-coming" role="status">
+               <span class="upcoming-badge upcoming-badge--static">আসছে শীঘ্রই</span>
+               <p>ভিডিও তৈরি হচ্ছে — তৈরি হলেই এই পেজেই দেখা যাবে।</p>
+             </div>`
           : vf
           ? `<video src="${esc(vf)}" controls playsinline preload="metadata" style="width:100%;height:100%;background:#000"></video>`
           : `<div class="player-poster">${sceneArt(v, false)}</div>
@@ -771,7 +816,7 @@ function openWatch(id) {
              </div>`}
       </div>
       <h1 class="watch-title">${esc(v.title)}${v.part ? ` <span class="badge">পার্ট ${toBn(v.part)}</span>` : ""}</h1>
-      <p class="watch-meta">${esc(v.views || "নতুন")} বার দেখা · ${esc(v.age || "এইমাত্র")} · ${esc(catsOf(v).join(", "))} · ভয়-মাত্রা ${toBn(fearOf(v))}/৫ (${FEAR_LABELS[fearOf(v)]})${v.status === "pending" ? " · পর্যালোচনার অপেক্ষায়" : ""}</p>
+      <p class="watch-meta">${v.upcoming ? "আসছে শীঘ্রই" : `${esc(v.views || "নতুন")} বার দেখা · ${esc(v.age || "এইমাত্র")}`} · ${esc(catsOf(v).join(", "))} · ভয়-মাত্রা ${toBn(fearOf(v))}/৫ (${FEAR_LABELS[fearOf(v)]})${v.status === "pending" ? " · পর্যালোচনার অপেক্ষায়" : ""}</p>
       <div class="action-row">
         <button class="action-btn ${liked ? "is-on" : ""}" id="likeBtn">♥ লাইক</button>
         <button class="action-btn ${saved ? "is-on" : ""}" id="saveBtn">🔖 সেভ করুন</button>
@@ -820,17 +865,29 @@ function openWatch(id) {
   </div>`;
   showView("watch");
   loadB64Assets();
-  if (v.videoB64) {
+  if (v.videoSrc || v.videoB64) {
     const player = $("#realPlayer");
-    if (v.thumbB64) loadB64(v.thumbB64, "image/jpeg").then(u => { player.poster = u; }).catch(() => {});
-    loadB64(v.videoB64, "video/mp4").then(u => {
-      player.src = u;
-      const l = $("#playerLoading"); if (l) l.remove();
-      const pr = player.play(); if (pr && pr.catch) pr.catch(() => {});
-    }).catch(() => {
+    if (!v.thumb && v.thumbB64) loadB64(v.thumbB64, "image/jpeg").then(u => { player.poster = u; }).catch(() => {});
+    const playNow = () => { const pr = player.play(); if (pr && pr.catch) pr.catch(() => {}); };
+    const loadFromChunks = () => {
       const l = $("#playerLoading");
-      if (l) l.textContent = "ভিডিও লোড হয়নি — ইন্টারনেট চেক করে আবার চেষ্টা করুন";
-    });
+      if (l) { l.hidden = false; l.textContent = "ভিডিও লোড হচ্ছে…"; }
+      loadB64(v.videoB64, "video/mp4").then(u => {
+        player.src = u;
+        if (l) l.remove();
+        playNow();
+      }).catch(() => {
+        if (l) l.textContent = "ভিডিও লোড হয়নি — ইন্টারনেট চেক করে আবার চেষ্টা করুন";
+      });
+    };
+    if (v.videoSrc) {
+      /* আগে সরাসরি ফাইল (stream হয়, দ্রুত শুরু); ফাইল না থাকলে chunk fallback */
+      if (v.videoB64) player.addEventListener("error", loadFromChunks, { once: true });
+      player.src = v.videoSrc;
+      playNow();
+    } else {
+      loadFromChunks();
+    }
   }
 
   $("#likeBtn").addEventListener("click", () => {
