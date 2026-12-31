@@ -699,7 +699,7 @@ video,img{max-width:100%}
 .video-card:hover .thumb-img,.series-card:hover .thumb-img{transform:scale(1.08)}
 .hero-art .thumb-img,.today-art .thumb-img,.player-poster .thumb-img{position:absolute;inset:0}
 .hero .hero-art .thumb-img{opacity:.55}
-.real-badge{position:absolute;left:.5rem;bottom:.5rem;background:#b91220;color:#fff;border-radius:999px;padding:.08rem .65rem;font-size:.8rem;font-weight:700;z-index:2;box-shadow:0 4px 14px rgba(0,0,0,.5)}
+.real-badge{position:absolute;right:.5rem;top:.5rem;background:#b91220;color:#fff;border-radius:999px;padding:.08rem .65rem;font-size:.8rem;font-weight:700;z-index:2;box-shadow:0 4px 14px rgba(0,0,0,.5)}
 .player-loading{position:absolute;inset:auto 0 0 0;padding:.8rem 1rem;background:linear-gradient(0deg,rgba(0,0,0,.85),transparent);color:#fff;font-weight:600;text-align:center;pointer-events:none}
 .tag-row{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.9rem}
 .tag-chip{background:var(--surface-2);border:1px solid var(--border);color:var(--gold);border-radius:999px;padding:.12rem .7rem;font-size:.85rem;font-weight:600}
