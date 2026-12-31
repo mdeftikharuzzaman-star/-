@@ -127,11 +127,15 @@ function loadB64(url, type) {
     _b64Cache[key] = Promise.all(urls.map(u => fetch(assetUrl(u)).then(r => {
       if (!r.ok) throw new Error("asset " + r.status);
       return r.text();
-    }))).then(parts => parts.join("")).then(t => {
-      const bin = atob(t.replace(/\s/g, ""));
-      const arr = new Uint8Array(bin.length);
-      for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
-      return URL.createObjectURL(new Blob([arr], { type }));
+    }))).then(parts => {
+      /* প্রতিটা chunk আলাদা base64 (শেষে padding আছে) — আলাদা decode করে byte জোড়া দিতে হয় */
+      const chunks = parts.map(t => {
+        const bin = atob(t.replace(/\s/g, ""));
+        const arr = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+        return arr;
+      });
+      return URL.createObjectURL(new Blob(chunks, { type }));
     });
   }
   return _b64Cache[key];
@@ -144,6 +148,34 @@ function loadB64Assets() {
       .then(u => { img.src = u; })
       .catch(() => { img.dataset.loaded = ""; });
   });
+}
+/* এক ক্লিকে ডাউনলোড (স্যারের নির্দেশ 2026-12-31): সরাসরি ফাইল থাকলে সেটা,
+   না থাকলে base64 chunk জোড়া দিয়ে আসল mp4 blob হিসেবে সেভ হবে। */
+async function downloadVideo(v, btn) {
+  const label = btn ? btn.innerHTML : "";
+  if (btn) { btn.disabled = true; btn.textContent = "⏳ ডাউনলোড তৈরি হচ্ছে…"; }
+  try {
+    let url = null;
+    if (v.videoSrc) {
+      try {
+        const r = await fetch(v.videoSrc);
+        if (r.ok) url = URL.createObjectURL(await r.blob());
+      } catch (e) { /* chunk fallback below */ }
+    }
+    if (!url && v.videoB64) url = await loadB64(v.videoB64, "video/mp4");
+    if (!url) throw new Error("no video source");
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = (v.title || "dead-zone-video").replace(/[\\/:*?"<>|]/g, "").trim() + ".mp4";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    toast("ডাউনলোড শুরু হয়েছে");
+  } catch (e) {
+    toast("ডাউনলোড হয়নি — ইন্টারনেট চেক করে আবার চেষ্টা করুন");
+  } finally {
+    if (btn) { btn.disabled = false; btn.innerHTML = label; }
+  }
 }
 function initialOf(name) { return (name || "?").trim().charAt(0) || "?"; }
 
@@ -808,6 +840,7 @@ function openWatch(id) {
         <button class="action-btn ${liked ? "is-on" : ""}" id="likeBtn">♥ লাইক</button>
         <button class="action-btn ${saved ? "is-on" : ""}" id="saveBtn">🔖 সেভ করুন</button>
         <button class="action-btn" id="shareBtn">↗ শেয়ার</button>
+        ${(v.real && (v.videoSrc || v.videoB64)) ? `<button class="action-btn download-btn" id="downloadBtn" aria-label="ভিডিও ডাউনলোড করুন">⬇ ডাউনলোড</button>` : ""}
         ${v.series ? `<button class="action-btn" data-series="${esc(v.series)}">☰ সিরিজের সব পার্ট</button>` : ""}
       </div>
       <div class="channel-row">
@@ -897,6 +930,8 @@ function openWatch(id) {
       else { await navigator.clipboard.writeText(location.href); toast("লিংক কপি হয়েছে"); }
     } catch (e) { /* user cancelled */ }
   });
+  const dlBtn = $("#downloadBtn");
+  if (dlBtn) dlBtn.addEventListener("click", () => downloadVideo(v, dlBtn));
   const fakeBtn = $("#fakePlayBtn");
   if (fakeBtn) {
     fakeBtn.addEventListener("click", () => {
